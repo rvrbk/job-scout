@@ -9,7 +9,7 @@ import { initializeFlashToast } from '@/lib/flashToast';
 const appName = import.meta.env.VITE_APP_NAME || 'Job Scout';
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: (title) => (title ? (title.includes(appName) ? title : `${title} - ${appName}`) : appName),
     layout: (name) => {
         switch (true) {
             case name === 'Welcome':

@@ -31,7 +31,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Applications that only say what you can back up" />
+    <Head title="Job Scout: AI CV and cover letter writer with every claim checked" />
 
     <div class="flex min-h-screen flex-col bg-background text-foreground">
         <header

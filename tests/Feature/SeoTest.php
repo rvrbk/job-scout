@@ -13,6 +13,8 @@ class SeoTest extends TestCase
             ->assertSee('<meta property="og:image"', false)
             ->assertSee('<meta name="twitter:card" content="summary_large_image">', false)
             ->assertSee('<link rel="canonical" href="'.route('home').'">', false)
+            ->assertSee('<title>Job Scout: AI CV and cover letter writer with every claim checked</title>', false)
+            ->assertSee('"alternateName":["JobScout","Job Scout CV"]', false)
             ->assertSee('application/ld+json', false)
             ->assertSee('index, follow', false)
             ->assertSee('paste or link any vacancy', false)

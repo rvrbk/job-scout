@@ -4,7 +4,8 @@
     $slug = request()->routeIs('pages.*') ? request()->route('slug') : null;
     $publicPage = $slug ? config("landing.pages.{$slug}") : null;
     $indexable = $isHome || $publicPage !== null;
-    $title = $publicPage['title'] ?? 'Applications that only say what you can back up';
+    $title = $publicPage['title'] ?? 'Job Scout: AI CV and cover letter writer with every claim checked';
+    $documentTitle = str_contains($title, $siteName) ? $title : $title.' - '.$siteName;
     $description = $publicPage['description'] ?? 'Find jobs that match your real experience, or paste or link any vacancy, then draft a CV and cover letter in your own tone where every claim traces back to a fact you confirmed.';
     $canonical = $isHome ? route('home') : url()->current();
     $image = url('og-image.png');
@@ -22,6 +23,7 @@
                 '@id' => route('home').'#website',
                 'url' => route('home'),
                 'name' => $siteName,
+                'alternateName' => ['JobScout', 'Job Scout CV'],
                 'description' => $description,
                 'inLanguage' => 'en',
                 'publisher' => ['@id' => route('home').'#organization'],
@@ -116,7 +118,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ $siteName }}">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="{{ $siteName }} - {{ $title }}">
+<meta property="og:title" content="{{ $documentTitle }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:image" content="{{ $image }}">
@@ -126,7 +128,7 @@
 <meta property="og:image:alt" content="{{ $siteName }}: {{ $title }}">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ $siteName }} - {{ $title }}">
+<meta name="twitter:title" content="{{ $documentTitle }}">
 <meta name="twitter:description" content="{{ $description }}">
 <meta name="twitter:image" content="{{ $image }}">
 <meta name="twitter:image:alt" content="{{ $siteName }}: {{ $title }}">
