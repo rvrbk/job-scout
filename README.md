@@ -91,4 +91,4 @@ Everything you enter belongs to your account. Drafts are only exported when you 
 
 ## License
 
-No license file is included in this repository yet, so all rights are reserved by default.
+Released under the [MIT License](LICENSE).
