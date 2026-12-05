@@ -2,6 +2,7 @@
 import { Head, Link } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import JobAdExample from '@/components/landing/JobAdExample.vue';
+import LanguageDropdown from '@/components/landing/LanguageDropdown.vue';
 import LandingFooter from '@/components/landing/LandingFooter.vue';
 import type { Language, Links, Ui } from '@/components/landing/types';
 import { Button } from '@/components/ui/button';
@@ -29,14 +30,15 @@ defineProps<{
     <Head :title="page.title" />
 
     <div class="flex min-h-screen flex-col bg-background text-foreground">
-        <header class="mx-auto flex w-full max-w-5xl items-center justify-between p-6">
+        <header class="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 p-4 sm:p-6">
             <Link :href="links.home" class="flex items-center gap-2.5">
                 <div class="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
                     <AppLogoIcon class="size-5" />
                 </div>
-                <span class="font-display text-lg font-bold tracking-tight">Job Scout</span>
+                <span class="font-display text-lg font-bold tracking-tight whitespace-nowrap max-[430px]:sr-only">Job Scout</span>
             </Link>
             <nav class="flex items-center gap-2">
+                <LanguageDropdown :languages="languages" :label="ui.language" />
                 <Button as-child variant="ghost">
                     <Link :href="login()">{{ ui.login }}</Link>
                 </Button>

@@ -21,7 +21,7 @@ return [
     'ui' => [
         'home' => 'Inicio',
         'dashboard' => 'Panel',
-        'login' => 'Iniciar sesión',
+        'login' => 'Entrar',
         'register' => 'Registrarse',
         'language' => 'Idioma',
         'how_it_works' => 'Cómo funciona',

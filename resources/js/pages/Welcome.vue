@@ -2,6 +2,7 @@
 import { Head, Link } from "@inertiajs/vue3";
 import LandingDemo from "@/components/LandingDemo.vue";
 import AppLogoIcon from "@/components/AppLogoIcon.vue";
+import LanguageDropdown from "@/components/landing/LanguageDropdown.vue";
 import LandingFooter from "@/components/landing/LandingFooter.vue";
 import type { Language, Links, Ui } from "@/components/landing/types";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,7 @@ defineProps<{
 
     <div class="flex min-h-screen flex-col bg-background text-foreground">
         <header
-            class="mx-auto flex w-full max-w-5xl items-center justify-between p-6"
+            class="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 p-4 sm:p-6"
         >
             <div class="flex items-center gap-2.5">
                 <div
@@ -45,11 +46,12 @@ defineProps<{
                 >
                     <AppLogoIcon class="size-5" />
                 </div>
-                <span class="font-display text-lg font-bold tracking-tight"
+                <span class="font-display text-lg font-bold tracking-tight whitespace-nowrap max-[430px]:sr-only"
                     >Job Scout</span
                 >
             </div>
             <nav class="flex items-center gap-2">
+                <LanguageDropdown :languages="languages" :label="copy.ui.language" />
                 <Button v-if="$page.props.auth.user" as-child>
                     <Link :href="dashboard()">{{ copy.ui.dashboard }}</Link>
                 </Button>
