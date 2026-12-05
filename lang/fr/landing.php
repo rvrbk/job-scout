@@ -1,0 +1,162 @@
+<?php
+
+return [
+    'seo' => [
+        'title' => 'Job Scout : CV et lettre de motivation par IA, chaque affirmation vérifiée',
+        'description' => 'Trouvez des offres adaptées à votre expérience réelle, ou collez une annonce, puis créez un CV et une lettre de motivation où chaque affirmation repose sur un fait confirmé.',
+        'how_to_name' => 'Rédiger une candidature avec Job Scout',
+        'how_to_description' => 'Constituez un registre de faits confirmés, trouvez une offre et rédigez un CV ou une lettre qui n\'affirme que ce que vous pouvez justifier.',
+        'sub_category' => 'Recherche d\'emploi et rédaction de CV',
+        'features' => [
+            'Registre de faits sur votre expérience confirmée',
+            'Recherche d\'emploi notée par rapport à votre registre',
+            'Ajout d\'une annonce en collant son texte ou son lien',
+            'CV et lettres dont chaque affirmation est vérifiée avec des faits confirmés',
+            'CV et lettre génériques rédigés sans offre précise',
+            'Choix des couleurs, de la police et du ton, ou imitation de votre propre style',
+            'Relecture et validation avant l\'export en PDF ou Markdown',
+        ],
+    ],
+
+    'ui' => [
+        'home' => 'Accueil',
+        'dashboard' => 'Tableau de bord',
+        'login' => 'Se connecter',
+        'register' => 'S\'inscrire',
+        'language' => 'Langue',
+        'how_it_works' => 'Fonctionnement',
+        'features' => 'Fonctionnalités',
+        'faq' => 'FAQ',
+        'guide' => 'CV à partir d\'une annonce',
+        'questions' => 'Questions',
+        'closing' => 'Partez des faits, terminez avec un document que vous pouvez assumer.',
+        'credit_before' => 'une plateforme',
+        'credit_after' => '',
+    ],
+
+    'home' => [
+        'headline' => 'Des candidatures qui ne disent que ce que',
+        'headline_accent' => 'vous pouvez justifier.',
+        'lead' => 'Trouvez des offres adaptées à votre expérience réelle, puis créez un CV et une lettre de motivation où chaque affirmation repose sur un fait que vous avez confirmé.',
+        'body' => 'Vous notez ce que vous avez réellement fait et confirmez chaque fait. Job Scout trouve ensuite des offres, ou lit l\'annonce que vous collez, et indique à quel point elle vous correspond. Il rédige un CV ou une lettre à partir de vos seuls faits confirmés, vérifie chaque phrase et signale ce qu\'il ne peut pas justifier. Vous relisez, validez et téléchargez le PDF.',
+        'guide_link' => 'Guide : faire un CV à partir d\'une annonce',
+        'demo_heading' => 'Voyez-le à l\'œuvre en moins d\'une minute',
+        'demo_lead' => 'Une visite guidée du parcours complet, de quelques phrases sur votre travail à un PDF vérifié.',
+        'points' => [
+            ['title' => 'Des faits, pas du remplissage', 'description' => 'Constituez un registre de ce que vous avez réellement fait. Seuls les faits que vous confirmez peuvent figurer dans une candidature.'],
+            ['title' => 'Des offres qui vous correspondent', 'description' => 'Job Scout cherche dans plusieurs sources et note chaque offre par rapport à votre registre. Vous pouvez aussi coller n\'importe quelle annonce.'],
+            ['title' => 'Des brouillons fiables', 'description' => 'Chaque phrase du CV ou de la lettre est vérifiée avec les faits qu\'elle cite avant le téléchargement. Dans votre ton, pour une offre ou en général.'],
+        ],
+    ],
+
+    'steps' => [
+        ['title' => 'Constituez votre registre', 'description' => 'Écrivez ce que vous avez fait, ou importez votre CV. Il est découpé en postes, projets, compétences et faits. Rien ne compte avant votre confirmation.'],
+        ['title' => 'Trouvez ou ajoutez une offre', 'description' => 'Cherchez dans plusieurs sources, ou collez une annonce ou son lien. Chaque offre est notée par rapport à votre registre, avec les raisons et les manques.'],
+        ['title' => 'Rédigez avec les preuves', 'description' => 'Générez un CV ou une lettre, pour une offre ou en général. Chaque phrase est vérifiée avec le fait cité ; celles qui ne sont pas justifiées sont signalées.'],
+        ['title' => 'Validez et téléchargez', 'description' => 'Choisissez couleurs, police et ton, ou votre propre style. Validez le brouillon, puis exportez en PDF ou Markdown. Rien n\'est envoyé à votre place.'],
+    ],
+
+    'faqs' => [
+        ['question' => 'Qu\'est-ce que Job Scout ?', 'answer' => 'Une application web qui trouve des offres correspondant à votre expérience réelle et rédige des CV et lettres de motivation dont chaque affirmation repose sur un fait que vous avez confirmé.'],
+        ['question' => 'Comment Job Scout empêche-t-il les affirmations inventées ?', 'answer' => 'Chaque phrase d\'un brouillon cite les faits de votre registre qui la justifient. Job Scout la vérifie avec ces faits, et une phrase qu\'aucun fait confirmé ne soutient est signalée au lieu d\'être exportée.'],
+        ['question' => 'Puis-je utiliser une annonce trouvée ailleurs ?', 'answer' => 'Oui. Collez le texte de l\'annonce ou son lien. Job Scout en extrait le titre, l\'entreprise et les exigences, la note par rapport à votre registre et l\'enregistre avec vos autres offres.'],
+        ['question' => 'Le CV peut-il être rédigé en français ?', 'answer' => 'Oui. Vous choisissez la langue de chaque CV ou lettre, dont le français, l\'anglais, l\'espagnol, le portugais, le néerlandais et l\'allemand. Vos faits peuvent être dans une autre langue. L\'interface de l\'application est en anglais.'],
+        ['question' => 'Peut-il écrire avec ma voix ?', 'answer' => 'Oui. Choisissez un ton, ou fournissez un exemple de votre écriture. L\'exemple n\'influence que la formulation et ne sert jamais de source de faits.'],
+        ['question' => 'Puis-je créer un CV sans offre précise ?', 'answer' => 'Oui. Un CV ou une lettre générique peut être rédigé à partir de votre seul registre, puis réutilisé ou adapté.'],
+        ['question' => 'Job Scout postule-t-il à ma place ?', 'answer' => 'Non. Vous relisez et validez chaque brouillon et le téléchargez en PDF ou Markdown. Rien n\'est envoyé en votre nom.'],
+    ],
+
+    'pages' => [
+        'cv-from-job-ad' => [
+            'title' => 'Faire un CV à partir d\'une annonce d\'emploi',
+            'heading' => 'Comment faire un CV à partir d\'une annonce',
+            'description' => 'Annonce, CV, job : transformez une offre d\'emploi en CV adapté sans rien inventer. Cinq étapes, un exemple court et chaque affirmation vérifiée.',
+            'intro' => 'Une annonce vous dit ce que l\'employeur veut lire. Elle ne dit pas ce que vous avez fait. Un bon CV pour un job, c\'est ce que les deux ont en commun, et rien de plus.',
+            'sections' => [
+                ['heading' => 'Découpez l\'annonce en exigences', 'body' => 'Mettez chaque tâche et chaque demande sur une ligne. Distinguez l\'indispensable du souhaitable. Les slogans sur l\'entreprise ne sont pas des exigences.'],
+                ['heading' => 'Listez ce que vous avez réellement fait', 'body' => 'Écrivez des faits un par un : ce que vous avez fait, où et avec quoi. N\'ajoutez un chiffre que si vous le connaissez et pouvez l\'expliquer.'],
+                ['heading' => 'Reliez les faits aux exigences', 'body' => 'Placez en face de chaque exigence les faits qui y répondent. Une exigence sans rien en face est un manque. Laissez-le tel quel.'],
+                ['heading' => 'Écrivez chaque ligne à partir d\'un fait', 'body' => 'Commencez par les meilleures correspondances et reprenez les mots de l\'annonce quand ils sont vrais pour vous. Ne transformez pas « j\'ai aidé à » en « j\'ai dirigé ».'],
+                ['heading' => 'Vérifiez chaque phrase', 'body' => 'Pour chaque phrase, demandez-vous quel fait la justifie et si vous pourriez l\'expliquer en entretien. Sinon, modifiez-la ou supprimez-la.'],
+            ],
+            'example' => [
+                'heading' => 'Un exemple court',
+                'intro' => 'Une annonce et une candidature inventées, pour montrer la méthode.',
+                'ad_label' => 'L\'annonce demande',
+                'ad' => ['Répondre aux clients par e-mail et par téléphone', 'Expérience d\'un outil de tickets', 'Former les nouveaux collègues', 'Allemand courant'],
+                'facts_label' => 'Les faits confirmés',
+                'facts' => ['Réponses aux e-mails et appels des clients d\'une boutique en ligne', 'Utilisation quotidienne de Zendesk', 'Rédaction de l\'article d\'aide sur les retours'],
+                'lines_label' => 'Le brouillon, phrase par phrase',
+                'supported_label' => "Justifié par\u{00A0}",
+                'flagged_label' => "Signalé\u{00A0}",
+                'lines' => [
+                    ['text' => 'Réponses aux clients d\'une boutique en ligne par e-mail et par téléphone.', 'supported' => true, 'note' => 'Réponses aux e-mails et appels des clients d\'une boutique en ligne'],
+                    ['text' => 'Traitement quotidien des tickets clients dans Zendesk.', 'supported' => false, 'note' => 'Le fait dit que Zendesk était utilisé chaque jour, pas que des tickets y étaient traités. Confirmez-le d\'abord, ou dites-en moins.'],
+                    ['text' => 'Formation des nouveaux collègues.', 'supported' => false, 'note' => 'Aucun fait confirmé ne le dit. Un article d\'aide n\'est pas une formation.'],
+                ],
+                'outcome' => 'La première phrase reste. La deuxième devient « Utilisation quotidienne de Zendesk. » La troisième disparaît. L\'allemand est noté comme manque, pour le savoir avant l\'entretien.',
+            ],
+            'cta' => [
+                'heading' => 'Ou collez l\'annonce dans Job Scout',
+                'body' => 'Collez le texte de l\'annonce ou son lien. Job Scout la note par rapport à vos faits confirmés, rédige le CV à partir de ces seuls faits, vérifie chaque phrase et signale ce qu\'il ne peut pas justifier. La recherche et l\'ajout d\'offres sont gratuits ; la rédaction de documents demande un abonnement. L\'application est en anglais, le CV peut être en français.',
+            ],
+        ],
+        'how-it-works' => [
+            'title' => 'Comment fonctionne Job Scout',
+            'heading' => 'Comment fonctionne Job Scout',
+            'description' => 'Constituez un registre de faits confirmés, trouvez ou ajoutez une offre et rédigez un CV ou une lettre dont chaque phrase est vérifiée.',
+            'intro' => 'Job Scout transforme ce que vous avez réellement fait en candidatures que vous pouvez assumer. Voici le parcours complet, de quelques phrases à un PDF vérifié.',
+        ],
+        'features' => [
+            'title' => 'Fonctionnalités',
+            'heading' => 'Ce que fait Job Scout',
+            'description' => 'Registre de faits, recherche d\'emploi notée selon votre expérience, vos propres annonces, CV et lettres vérifiés, dans votre ton, en PDF ou Markdown.',
+            'intro' => 'Tout dans Job Scout repose sur une règle : une candidature ne peut dire que ce que vous pouvez justifier.',
+            'sections' => [
+                ['heading' => 'Registre de faits', 'body' => 'Écrivez ce que vous avez fait, ou importez votre CV. Il est découpé en postes, projets, compétences et faits, et rien ne compte avant votre confirmation.'],
+                ['heading' => 'Offres notées selon votre profil', 'body' => 'Les offres viennent de plusieurs sources et sont notées par rapport à votre registre, avec les raisons de la note et les manques.'],
+                ['heading' => 'Vos propres annonces', 'body' => 'Collez le texte d\'une annonce ou son lien. Le titre, l\'entreprise et les exigences sont extraits, et l\'offre est enregistrée avec les autres.'],
+                ['heading' => 'Des brouillons avec preuves', 'body' => 'Rédigez un CV ou une lettre pour une offre, ou en général. Chaque phrase cite les faits qui la justifient et est vérifiée. Une phrase sans fait confirmé est signalée au lieu d\'être exportée.'],
+                ['heading' => 'Votre ton et votre style', 'body' => 'Choisissez couleurs, police et ton, ou fournissez un exemple de votre écriture. Il n\'influence que la formulation et n\'est jamais une source de faits.'],
+                ['heading' => 'Relire, valider, télécharger', 'body' => 'Vous relisez chaque brouillon et le validez avant l\'export en PDF ou Markdown. Rien n\'est envoyé à personne en votre nom.'],
+            ],
+        ],
+        'faq' => [
+            'title' => 'Questions fréquentes',
+            'heading' => 'Questions fréquentes',
+            'description' => 'Affirmations inventées, vos propres annonces, CV en français, votre style, CV sans offre précise : les réponses sur Job Scout.',
+            'intro' => 'Les questions les plus posées sur Job Scout.',
+        ],
+    ],
+
+    'demo' => [
+        'label' => 'Visite du produit',
+        'play' => 'Lancer la visite',
+        'pause' => 'Mettre en pause',
+        'scenes' => [
+            ['label' => '1. Registre', 'title' => 'Racontez ce que vous avez fait', 'description' => 'Écrivez comme à un ami, ou importez votre CV. Le texte est découpé en faits, tous non confirmés tant que vous n\'avez pas dit qu\'ils sont vrais.'],
+            ['label' => '2. Tri', 'title' => 'Voyez les offres qui conviennent', 'description' => 'Les offres de plusieurs sources, ou une annonce collée, sont notées selon vos faits confirmés, avec les raisons et les manques.'],
+            ['label' => '3. Brouillon', 'title' => 'Chaque phrase montre sa preuve', 'description' => 'Un CV ou une lettre est rédigé à partir de vos faits. Chaque phrase est vérifiée. Ce qui n\'est pas justifié est signalé, pas exporté.'],
+            ['label' => '4. Export', 'title' => 'Validez, puis téléchargez', 'description' => 'Choisissez couleurs, police et ton, ou votre style. Vous validez le brouillon, puis exportez en PDF ou Markdown.'],
+        ],
+        'story' => '« Dans mon dernier poste, j\'ai migré nos rapports vers Postgres et accompagné deux juniors. J\'ai aussi dirigé une équipe de 12. »',
+        'becomes' => 'devient des faits vérifiables',
+        'facts' => ['Rapports migrés vers Postgres', 'Deux développeurs juniors accompagnés', 'Équipe de 12 ingénieurs dirigée'],
+        'confirmed' => 'Confirmé',
+        'not_confirmed' => 'Non confirmé',
+        'searching' => 'Recherche dans vos sources…',
+        'jobs' => ['Développeur backend', 'Ingénieur data', 'Responsable technique'],
+        'gap' => 'Manque repéré : aucun fait confirmé sur la direction d\'équipe.',
+        'sentences' => ['J\'ai migré nos rapports vers Postgres.', 'J\'ai accompagné deux développeurs juniors.', 'J\'ai dirigé une équipe de 12 ingénieurs.'],
+        'backed_by' => "Justifié par\u{00A0}",
+        'flagged' => 'Signalé : le fait correspondant n\'est pas confirmé.',
+        'chips' => ['Moderne', 'Police à empattements', 'Ton chaleureux'],
+        'document' => 'Lettre · Développeur backend',
+        'checked' => 'Toutes les phrases vérifiées',
+        'approved' => 'Validé',
+    ],
+
+    'llms' => [
+        'summary' => 'Job Scout aide à trouver des offres correspondant à une expérience réelle, ou part d\'une annonce collée, puis rédige un CV et une lettre dont chaque affirmation repose sur un fait confirmé.',
+    ],
+];

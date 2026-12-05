@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\InvitationRegistrationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentClaimController;
 use App\Http\Controllers\GeneratedDocumentController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobPostingController;
 use App\Http\Controllers\JobSearchController;
 use App\Http\Controllers\LedgerEntryController;
@@ -14,16 +15,26 @@ use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PolarWebhookController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\SeoController;
+use App\Http\Middleware\SetLandingLocale;
+use App\Support\Landing;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome', [
-    'steps' => config('landing.steps'),
-    'faqs' => config('landing.faqs'),
-])->name('home');
+// The public site, once per language: English without a prefix, the others under /fr, /es and /pt.
+foreach (Landing::locales() as $locale) {
+    $prefix = $locale === Landing::DEFAULT_LOCALE ? '' : $locale;
 
-Route::get('how-it-works', PublicPageController::class)->defaults('slug', 'how-it-works')->name('pages.how-it-works');
-Route::get('features', PublicPageController::class)->defaults('slug', 'features')->name('pages.features');
-Route::get('faq', PublicPageController::class)->defaults('slug', 'faq')->name('pages.faq');
+    Route::prefix($prefix)->middleware(SetLandingLocale::class)->group(function () use ($locale) {
+        Route::get('/', HomeController::class)
+            ->defaults('landingKey', '')->defaults('locale', $locale)
+            ->name(Landing::routeName('', $locale));
+
+        foreach (Landing::slugs() as $slug) {
+            Route::get($slug, PublicPageController::class)
+                ->defaults('landingKey', $slug)->defaults('locale', $locale)
+                ->name(Landing::routeName($slug, $locale));
+        }
+    });
+}
 
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Support\Landing;
+use Illuminate\Support\Arr;
 use Tests\TestCase;
 
 class SeoTest extends TestCase
@@ -72,9 +74,60 @@ class SeoTest extends TestCase
         $sitemap = $this->get('/sitemap.xml')->assertOk();
         $llms = $this->get('/llms.txt')->assertOk();
 
-        foreach (['pages.how-it-works', 'pages.features', 'pages.faq'] as $name) {
+        foreach (['pages.cv-from-job-ad', 'pages.how-it-works', 'pages.features', 'pages.faq'] as $name) {
             $sitemap->assertSee('<loc>'.route($name).'</loc>', false);
             $llms->assertSee(route($name), false);
         }
+    }
+
+    public function test_every_public_page_is_served_in_every_language(): void
+    {
+        $sitemap = $this->get('/sitemap.xml')->assertOk();
+        $robots = $this->get('/robots.txt')->assertOk();
+
+        foreach (Landing::locales() as $locale) {
+            foreach (Landing::keys() as $key) {
+                $url = Landing::url($key, $locale);
+
+                $this->get($url)
+                    ->assertOk()
+                    ->assertSee('<html lang="'.$locale.'"', false)
+                    ->assertSee('<link rel="canonical" href="'.$url.'">', false)
+                    ->assertSee('<link rel="alternate" hreflang="fr" href="'.Landing::url($key, 'fr').'">', false)
+                    ->assertSee('<link rel="alternate" hreflang="x-default" href="'.Landing::url($key, 'en').'">', false)
+                    ->assertSee('index, follow', false);
+
+                $sitemap->assertSee('<loc>'.$url.'</loc>', false);
+                $robots->assertSee('Allow: '.(parse_url($url, PHP_URL_PATH) ?: '/').'$', false);
+            }
+        }
+    }
+
+    public function test_translations_have_the_same_keys_as_english(): void
+    {
+        $keys = fn (string $locale): array => array_keys(Arr::dot(Landing::copy($locale)));
+
+        foreach (Landing::locales() as $locale) {
+            $this->assertSame($keys('en'), $keys($locale), $locale);
+        }
+    }
+
+    public function test_the_french_job_ad_guide_has_french_meta_tags_and_structured_data(): void
+    {
+        $this->get('/fr/cv-from-job-ad')
+            ->assertOk()
+            ->assertSee('<meta property="og:locale" content="fr_FR">', false)
+            ->assertSee('og-image-fr.png', false)
+            ->assertSee('"@type":"HowTo"', false)
+            ->assertSee('"inLanguage":"fr"', false)
+            ->assertSee('Un exemple court');
+    }
+
+    public function test_pages_outside_the_public_site_stay_in_english(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('<html lang="en"', false)
+            ->assertDontSee('hreflang', false);
     }
 }

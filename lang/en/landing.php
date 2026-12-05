@@ -1,0 +1,162 @@
+<?php
+
+return [
+    'seo' => [
+        'title' => 'Job Scout: AI CV and cover letter writer with every claim checked',
+        'description' => 'Find jobs that match your real experience, or paste or link any vacancy, then draft a CV and cover letter in your own tone where every claim traces back to a fact you confirmed.',
+        'how_to_name' => 'How to write a job application with Job Scout',
+        'how_to_description' => 'Build a ledger of confirmed facts, find a job, and draft a CV or cover letter that only says what you can back up.',
+        'sub_category' => 'Job search and CV writing',
+        'features' => [
+            'Fact ledger of confirmed experience',
+            'Job search scored against your ledger',
+            'Add a vacancy by pasting its text or linking to it',
+            'CV and cover letter drafts with every claim checked against confirmed facts',
+            'General CV and cover letter drafted from the ledger without a job',
+            'Choice of PDF colour style, font and tone, or matching your own writing sample',
+            'Review and approval gate before export as PDF or Markdown',
+        ],
+    ],
+
+    'ui' => [
+        'home' => 'Home',
+        'dashboard' => 'Dashboard',
+        'login' => 'Log in',
+        'register' => 'Sign up',
+        'language' => 'Language',
+        'how_it_works' => 'How it works',
+        'features' => 'Features',
+        'faq' => 'FAQ',
+        'guide' => 'CV from a job ad',
+        'questions' => 'Questions',
+        'closing' => 'Start with the facts, finish with a document you can stand behind.',
+        'credit_before' => 'a',
+        'credit_after' => 'platform',
+    ],
+
+    'home' => [
+        'headline' => 'Applications that only say what',
+        'headline_accent' => 'you can back up.',
+        'lead' => 'Find jobs that match your real experience, then draft a CV and cover letter where every claim traces back to a fact you confirmed.',
+        'body' => 'You write down what you have actually done, and confirm each fact. Job Scout then finds vacancies, or reads one you paste or link, and shows how well you fit. It drafts a CV or cover letter from your confirmed facts only, checks every sentence against the fact behind it, and flags anything it cannot back up. You review, approve and download it as a PDF.',
+        'guide_link' => 'Guide: how to write a CV from a job ad',
+        'demo_heading' => 'See it work in under a minute',
+        'demo_lead' => 'A guided walkthrough of the whole flow, from a few sentences about your work to a checked PDF.',
+        'points' => [
+            ['title' => 'Facts, not fluff', 'description' => 'Build a ledger of what you have really done. Only the facts you confirm can end up in an application.'],
+            ['title' => 'Jobs that fit you', 'description' => 'Job Scout searches several sources and scores every posting against your ledger. Or paste or link any vacancy yourself.'],
+            ['title' => 'Drafts you can trust', 'description' => 'Every sentence of a CV or cover letter is checked against the facts it cites before you can download it. In your tone, for a job or in general.'],
+        ],
+    ],
+
+    'steps' => [
+        ['title' => 'Build your ledger', 'description' => 'Write what you have done, or import your CV. It is split into roles, projects, skills and single facts. Nothing counts until you confirm it.'],
+        ['title' => 'Find or add a job', 'description' => 'Search several job sources, or paste or link any vacancy. Each posting is scored against your ledger, with the reasons and the gaps.'],
+        ['title' => 'Draft with receipts', 'description' => 'Generate a CV or cover letter, for a job or in general. Every sentence is checked against the fact it cites, and unsupported ones are flagged.'],
+        ['title' => 'Approve and download', 'description' => 'Choose a colour style, font and tone, or match your own writing. Approve the draft, then export a PDF or Markdown file. Nothing is sent for you.'],
+    ],
+
+    'faqs' => [
+        ['question' => 'What is Job Scout?', 'answer' => 'Job Scout is a web application that finds jobs matching your real experience and drafts CVs and cover letters in which every claim traces back to a fact you have confirmed.'],
+        ['question' => 'How does Job Scout stop made-up claims?', 'answer' => 'Every sentence in a draft cites the facts from your ledger that support it. Job Scout checks each sentence against those facts, and a sentence that no confirmed fact supports is flagged for you instead of being exported.'],
+        ['question' => 'Can I use a vacancy I found somewhere else?', 'answer' => 'Yes. Paste the text of the vacancy or link to it. Job Scout reads out the title, company and requirements, scores it against your ledger and saves it with your other jobs.'],
+        ['question' => 'Which languages can the CV be written in?', 'answer' => 'You choose the language of each CV or cover letter, including English, French, Spanish, Portuguese, Dutch and German. Your facts can be in another language. The app itself is in English.'],
+        ['question' => 'Can it write in my own voice?', 'answer' => 'Yes. Pick a tone, or provide a sample of your own writing so the wording matches your voice. The sample only influences wording and is never used as a source of facts.'],
+        ['question' => 'Can I draft a CV without a specific job?', 'answer' => 'Yes. A general CV or cover letter can be drafted from your ledger alone, and then reused or adapted later.'],
+        ['question' => 'Does Job Scout apply to jobs for me?', 'answer' => 'No. You review and approve each draft and download it as a PDF or Markdown file. Nothing is sent anywhere on your behalf.'],
+    ],
+
+    'pages' => [
+        'cv-from-job-ad' => [
+            'title' => 'How to write a CV from a job ad',
+            'heading' => 'How to write a CV from a job ad',
+            'description' => 'Turn a vacancy into a CV that fits it without inventing anything: five steps, a short worked example, and how to have every claim checked.',
+            'intro' => 'A job ad tells you what the employer wants to read about. It does not tell you what you have done. A good CV is where the two overlap, and nothing more.',
+            'sections' => [
+                ['heading' => 'Split the ad into requirements', 'body' => 'Copy every task and demand onto its own line. Mark what is required and what is only nice to have. Slogans about the company are not requirements.'],
+                ['heading' => 'List what you have really done', 'body' => 'Write single facts: what you did, where, and with what. Add a number only if you know it and can explain it.'],
+                ['heading' => 'Match facts to requirements', 'body' => 'Put the facts that answer a requirement next to it. A requirement with nothing next to it is a gap. Leave it a gap.'],
+                ['heading' => 'Write each line from a fact', 'body' => 'Put the strongest matches first and use the words of the ad where they are true for you. Do not turn "helped with" into "led".'],
+                ['heading' => 'Check every sentence', 'body' => 'For each sentence, ask which fact backs it up and whether you could explain it in an interview. If there is no answer, change it or remove it.'],
+            ],
+            'example' => [
+                'heading' => 'A short worked example',
+                'intro' => 'An invented vacancy and an invented candidate, to show the method.',
+                'ad_label' => 'The job ad asks for',
+                'ad' => ['Answering customers by email and phone', 'Experience with a ticket system', 'Training new colleagues', 'Fluent German'],
+                'facts_label' => 'What the candidate has confirmed',
+                'facts' => ['Answered customer emails and phone calls for a web shop', 'Used Zendesk every day', 'Wrote the help article about returns'],
+                'lines_label' => 'The draft, sentence by sentence',
+                'supported_label' => 'Backed by',
+                'flagged_label' => 'Flagged',
+                'lines' => [
+                    ['text' => 'Answered web shop customers by email and phone.', 'supported' => true, 'note' => 'Answered customer emails and phone calls for a web shop'],
+                    ['text' => 'Handled customer tickets in Zendesk every day.', 'supported' => false, 'note' => 'The fact says Zendesk was used daily, not that tickets were handled in it. Confirm that as a fact first, or say less.'],
+                    ['text' => 'Trained new colleagues.', 'supported' => false, 'note' => 'No confirmed fact says this. The help article is not training.'],
+                ],
+                'outcome' => 'The first sentence stays. The second becomes "Used Zendesk every day." The third is removed. German is listed as a gap, so the candidate knows about it before the interview does.',
+            ],
+            'cta' => [
+                'heading' => 'Or paste the ad into Job Scout',
+                'body' => 'Paste the text of a vacancy or link to it. Job Scout scores it against the facts you confirmed, drafts the CV from those facts only, checks every sentence and flags what it cannot back up. Searching and adding jobs is free; drafting documents needs a subscription.',
+            ],
+        ],
+        'how-it-works' => [
+            'title' => 'How Job Scout works',
+            'heading' => 'How Job Scout works',
+            'description' => 'Build a ledger of confirmed facts, find or add a job, and draft a CV or cover letter where every sentence is checked against the fact behind it.',
+            'intro' => 'Job Scout turns what you have really done into job applications you can stand behind. This is the whole flow, from a few sentences about your work to a checked PDF.',
+        ],
+        'features' => [
+            'title' => 'Features',
+            'heading' => 'What Job Scout does',
+            'description' => 'A fact ledger, job search scored against your experience, your own vacancies, and CV and cover letter drafts with every claim checked, in your tone, exported as PDF or Markdown.',
+            'intro' => 'Everything Job Scout does is built around one rule: an application may only say what you can back up.',
+            'sections' => [
+                ['heading' => 'Fact ledger', 'body' => 'Write what you have done, or import your CV. It is split into roles, projects, skills and single facts, and nothing counts until you confirm it.'],
+                ['heading' => 'Job search scored against you', 'body' => 'Postings are gathered from several sources and scored against your ledger, with the reasons for the score and the gaps.'],
+                ['heading' => 'Your own vacancies', 'body' => 'Paste the text of a vacancy or link to it. The title, company and requirements are read out, and the vacancy is saved with your other jobs.'],
+                ['heading' => 'Drafts with receipts', 'body' => 'Draft a CV or cover letter for a vacancy, or a general one from the ledger alone. Each sentence cites the facts that support it and is checked against them. A sentence no confirmed fact supports is flagged instead of exported.'],
+                ['heading' => 'Your tone and look', 'body' => 'Choose a colour style, a font and a tone, or provide a sample of your own writing so the wording matches your voice. The sample only influences wording and is never a source of facts.'],
+                ['heading' => 'Review, approve, download', 'body' => 'You review every draft and approve it before export as a PDF or Markdown file. Nothing is sent to anyone on your behalf.'],
+            ],
+        ],
+        'faq' => [
+            'title' => 'Frequently asked questions',
+            'heading' => 'Frequently asked questions',
+            'description' => 'Answers about how Job Scout stops made-up claims, adding your own vacancies, writing in your voice, drafting without a job, and why it never applies for you.',
+            'intro' => 'The questions people ask most about Job Scout.',
+        ],
+    ],
+
+    'demo' => [
+        'label' => 'Product walkthrough',
+        'play' => 'Play walkthrough',
+        'pause' => 'Pause walkthrough',
+        'scenes' => [
+            ['label' => '1. Ledger', 'title' => 'Tell it what you have done', 'description' => 'Type it like you would tell a friend, or import your CV. It is split into single facts, and every fact starts unconfirmed until you say it is true.'],
+            ['label' => '2. Match', 'title' => 'See which jobs actually fit', 'description' => 'Postings from several sources, or a vacancy you paste or link, are scored against your confirmed facts, with the reason and the gaps.'],
+            ['label' => '3. Draft', 'title' => 'Every sentence shows its receipt', 'description' => 'A CV or cover letter is written from your facts. Each sentence is checked against the fact it cites. Anything unsupported is flagged, not exported.'],
+            ['label' => '4. Export', 'title' => 'Approve it, then download', 'description' => 'Pick a colour style, a font and a tone, or match your own writing. You approve the draft, then export a PDF or Markdown file.'],
+        ],
+        'story' => '“At my last job I moved our reporting to Postgres and mentored two juniors. I also led a team of 12.”',
+        'becomes' => 'becomes facts you can check',
+        'facts' => ['Moved reporting to Postgres', 'Mentored two junior developers', 'Led a team of 12 engineers'],
+        'confirmed' => 'Confirmed',
+        'not_confirmed' => 'Not confirmed',
+        'searching' => 'Searching your sources…',
+        'jobs' => ['Backend Developer', 'Data Engineer', 'Engineering Manager'],
+        'gap' => 'Gap spotted: no confirmed fact about team leadership.',
+        'sentences' => ['I moved our reporting to Postgres.', 'I mentored two junior developers.', 'I led a team of 12 engineers.'],
+        'backed_by' => 'Backed by',
+        'flagged' => 'Flagged: the fact behind this is not confirmed.',
+        'chips' => ['Modern', 'Serif font', 'Warm tone'],
+        'document' => 'Cover letter · Backend Developer',
+        'checked' => 'All sentences checked',
+        'approved' => 'Approved',
+    ],
+
+    'llms' => [
+        'summary' => 'Job Scout helps job seekers find jobs that match their real experience, or takes a vacancy the user pastes or links to, then drafts a CV and cover letter in which every claim traces back to a fact the user has confirmed.',
+    ],
+];

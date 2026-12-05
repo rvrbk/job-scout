@@ -1,0 +1,162 @@
+<?php
+
+return [
+    'seo' => [
+        'title' => 'Job Scout: CV e carta de apresentação com IA, cada afirmação verificada',
+        'description' => 'Encontre empregos que correspondem à sua experiência real, ou cole um anúncio, e crie um CV e uma carta em que cada afirmação assenta num facto que confirmou.',
+        'how_to_name' => 'Como preparar uma candidatura com o Job Scout',
+        'how_to_description' => 'Crie um registo de factos confirmados, encontre um emprego e redija um CV ou uma carta que só diz o que consegue comprovar.',
+        'sub_category' => 'Procura de emprego e redação de CV',
+        'features' => [
+            'Registo de factos sobre a experiência confirmada',
+            'Procura de emprego pontuada face ao seu registo',
+            'Adicionar um anúncio colando o texto ou a ligação',
+            'CV e cartas com cada afirmação verificada face a factos confirmados',
+            'CV e carta gerais sem um anúncio específico',
+            'Escolha de cor, tipo de letra e tom, ou o seu próprio estilo de escrita',
+            'Revisão e aprovação antes de exportar em PDF ou Markdown',
+        ],
+    ],
+
+    'ui' => [
+        'home' => 'Início',
+        'dashboard' => 'Painel',
+        'login' => 'Entrar',
+        'register' => 'Criar conta',
+        'language' => 'Idioma',
+        'how_it_works' => 'Como funciona',
+        'features' => 'Funcionalidades',
+        'faq' => 'Perguntas',
+        'guide' => 'CV a partir de um anúncio',
+        'questions' => 'Perguntas',
+        'closing' => 'Comece pelos factos e termine com um documento que pode defender.',
+        'credit_before' => 'uma plataforma',
+        'credit_after' => '',
+    ],
+
+    'home' => [
+        'headline' => 'Candidaturas que só dizem o que',
+        'headline_accent' => 'consegue comprovar.',
+        'lead' => 'Encontre empregos que correspondem à sua experiência real e crie um CV e uma carta em que cada afirmação assenta num facto que confirmou.',
+        'body' => 'Escreve o que realmente fez e confirma cada facto. O Job Scout procura anúncios, ou lê o que colar, e mostra até que ponto se adequa a si. Redige um CV ou uma carta apenas com os factos confirmados, verifica cada frase e assinala o que não consegue sustentar. Revê, aprova e descarrega o PDF.',
+        'guide_link' => 'Guia: como fazer um CV a partir de um anúncio',
+        'demo_heading' => 'Veja a funcionar em menos de um minuto',
+        'demo_lead' => 'Uma visita guiada a todo o processo, de algumas frases sobre o seu trabalho até um PDF verificado.',
+        'points' => [
+            ['title' => 'Factos, não enchimento', 'description' => 'Crie um registo do que realmente fez. Só os factos que confirmar podem entrar numa candidatura.'],
+            ['title' => 'Empregos à sua medida', 'description' => 'O Job Scout procura em várias fontes e pontua cada anúncio face ao seu registo. Também pode colar qualquer anúncio.'],
+            ['title' => 'Rascunhos de confiança', 'description' => 'Cada frase do CV ou da carta é verificada com os factos que cita antes da descarga. No seu tom, para um emprego ou em geral.'],
+        ],
+    ],
+
+    'steps' => [
+        ['title' => 'Crie o seu registo', 'description' => 'Escreva o que fez ou importe o seu CV. É dividido em funções, projetos, competências e factos. Nada conta até confirmar.'],
+        ['title' => 'Encontre ou adicione um emprego', 'description' => 'Procure em várias fontes, ou cole um anúncio ou a ligação. Cada um é pontuado face ao seu registo, com as razões e as lacunas.'],
+        ['title' => 'Redija com provas', 'description' => 'Gere um CV ou uma carta, para um emprego ou em geral. Cada frase é verificada com o facto citado e as não sustentadas são assinaladas.'],
+        ['title' => 'Aprove e descarregue', 'description' => 'Escolha cor, tipo de letra e tom, ou o seu estilo. Aprove o rascunho e exporte em PDF ou Markdown. Nada é enviado por si.'],
+    ],
+
+    'faqs' => [
+        ['question' => 'O que é o Job Scout?', 'answer' => 'Uma aplicação web que encontra empregos de acordo com a sua experiência real e redige CV e cartas em que cada afirmação assenta num facto que confirmou.'],
+        ['question' => 'Como é que o Job Scout evita afirmações inventadas?', 'answer' => 'Cada frase de um rascunho cita os factos do registo que a sustentam. O Job Scout verifica-a, e uma frase sem qualquer facto confirmado é assinalada em vez de exportada.'],
+        ['question' => 'Posso usar um anúncio que encontrei noutro sítio?', 'answer' => 'Sim. Cole o texto do anúncio ou a ligação. O Job Scout extrai a função, a empresa e os requisitos, pontua-o e guarda-o com os restantes.'],
+        ['question' => 'O CV pode ser escrito em português?', 'answer' => 'Sim. Escolhe o idioma de cada CV ou carta, incluindo português, inglês, francês, espanhol, neerlandês e alemão. Os factos podem estar noutro idioma. A aplicação está em inglês.'],
+        ['question' => 'Pode escrever com a minha voz?', 'answer' => 'Sim. Escolha um tom ou forneça uma amostra da sua escrita. A amostra só influencia a redação e nunca é usada como fonte de factos.'],
+        ['question' => 'Posso criar um CV sem um emprego específico?', 'answer' => 'Sim. Pode ser redigido um CV ou uma carta geral só com o seu registo e adaptado mais tarde.'],
+        ['question' => 'O Job Scout candidata-se por mim?', 'answer' => 'Não. Revê e aprova cada rascunho e descarrega-o em PDF ou Markdown. Nada é enviado em seu nome.'],
+    ],
+
+    'pages' => [
+        'cv-from-job-ad' => [
+            'title' => 'Como fazer um CV a partir de um anúncio de emprego',
+            'heading' => 'Como fazer um CV a partir de um anúncio de emprego',
+            'description' => 'Transforme um anúncio num CV adaptado sem inventar nada: cinco passos, um exemplo curto e como verificar cada afirmação.',
+            'intro' => 'Um anúncio diz o que o empregador quer ler. Não diz o que fez. Um bom CV é o que os dois têm em comum, e nada mais.',
+            'sections' => [
+                ['heading' => 'Divida o anúncio em requisitos', 'body' => 'Ponha cada tarefa e exigência numa linha. Separe o obrigatório do desejável. Os lemas da empresa não são requisitos.'],
+                ['heading' => 'Liste o que realmente fez', 'body' => 'Escreva factos simples: o que fez, onde e com quê. Acrescente um número só se o souber e o puder explicar.'],
+                ['heading' => 'Ligue os factos aos requisitos', 'body' => 'Ponha ao lado de cada requisito os factos que lhe respondem. Um requisito sem nada ao lado é uma lacuna. Deixe-a assim.'],
+                ['heading' => 'Escreva cada linha a partir de um facto', 'body' => 'Comece pelas melhores correspondências e use as palavras do anúncio quando forem verdadeiras no seu caso. Não transforme «ajudei em» em «liderei».'],
+                ['heading' => 'Verifique cada frase', 'body' => 'Para cada frase, pergunte que facto a sustenta e se a conseguiria explicar numa entrevista. Se não, altere-a ou retire-a.'],
+            ],
+            'example' => [
+                'heading' => 'Um exemplo curto',
+                'intro' => 'Um anúncio e uma candidatura inventados, para mostrar o método.',
+                'ad_label' => 'O anúncio pede',
+                'ad' => ['Responder a clientes por e-mail e telefone', 'Experiência com um sistema de tickets', 'Formar novos colegas', 'Alemão fluente'],
+                'facts_label' => 'Os factos confirmados',
+                'facts' => ['Respondi a e-mails e chamadas de clientes de uma loja online', 'Usei o Zendesk todos os dias', 'Escrevi o artigo de ajuda sobre devoluções'],
+                'lines_label' => 'O rascunho, frase a frase',
+                'supported_label' => 'Sustentada por',
+                'flagged_label' => 'Assinalada',
+                'lines' => [
+                    ['text' => 'Respondi a clientes de uma loja online por e-mail e telefone.', 'supported' => true, 'note' => 'Respondi a e-mails e chamadas de clientes de uma loja online'],
+                    ['text' => 'Tratei diariamente tickets de clientes no Zendesk.', 'supported' => false, 'note' => 'O facto diz que o Zendesk era usado todos os dias, não que eram tratados tickets nele. Confirme isso primeiro ou diga menos.'],
+                    ['text' => 'Formei novos colegas.', 'supported' => false, 'note' => 'Nenhum facto confirmado o diz. Um artigo de ajuda não é formação.'],
+                ],
+                'outcome' => 'A primeira frase fica. A segunda passa a «Usei o Zendesk todos os dias». A terceira sai. O alemão fica registado como lacuna, para o saber antes da entrevista.',
+            ],
+            'cta' => [
+                'heading' => 'Ou cole o anúncio no Job Scout',
+                'body' => 'Cole o texto do anúncio ou a ligação. O Job Scout pontua-o face aos seus factos confirmados, redige o CV apenas com eles, verifica cada frase e assinala o que não consegue sustentar. Procurar e adicionar empregos é grátis; redigir documentos exige uma subscrição. A aplicação está em inglês; o CV pode ser em português.',
+            ],
+        ],
+        'how-it-works' => [
+            'title' => 'Como funciona o Job Scout',
+            'heading' => 'Como funciona o Job Scout',
+            'description' => 'Crie um registo de factos confirmados, encontre ou adicione um emprego e redija um CV ou uma carta com cada frase verificada.',
+            'intro' => 'O Job Scout transforma o que realmente fez em candidaturas que pode defender. Este é o processo completo, de algumas frases a um PDF verificado.',
+        ],
+        'features' => [
+            'title' => 'Funcionalidades',
+            'heading' => 'O que o Job Scout faz',
+            'description' => 'Registo de factos, empregos pontuados pela sua experiência, os seus anúncios, CV e cartas verificados, no seu tom, em PDF ou Markdown.',
+            'intro' => 'Tudo no Job Scout assenta numa regra: uma candidatura só pode dizer o que consegue comprovar.',
+            'sections' => [
+                ['heading' => 'Registo de factos', 'body' => 'Escreva o que fez ou importe o seu CV. É dividido em funções, projetos, competências e factos, e nada conta até confirmar.'],
+                ['heading' => 'Empregos pontuados pelo seu perfil', 'body' => 'Os anúncios vêm de várias fontes e são pontuados face ao seu registo, com as razões e as lacunas.'],
+                ['heading' => 'Os seus próprios anúncios', 'body' => 'Cole o texto de um anúncio ou a ligação. A função, a empresa e os requisitos são extraídos e o anúncio é guardado com os restantes.'],
+                ['heading' => 'Rascunhos com provas', 'body' => 'Redija um CV ou uma carta para um anúncio, ou em geral. Cada frase cita os factos que a sustentam e é verificada. Uma frase sem facto confirmado é assinalada em vez de exportada.'],
+                ['heading' => 'O seu tom e aspeto', 'body' => 'Escolha cor, tipo de letra e tom, ou forneça uma amostra da sua escrita. Só influencia a redação e nunca é fonte de factos.'],
+                ['heading' => 'Rever, aprovar, descarregar', 'body' => 'Revê cada rascunho e aprova-o antes de exportar em PDF ou Markdown. Nada é enviado a ninguém em seu nome.'],
+            ],
+        ],
+        'faq' => [
+            'title' => 'Perguntas frequentes',
+            'heading' => 'Perguntas frequentes',
+            'description' => 'Respostas sobre o Job Scout: afirmações inventadas, os seus anúncios, CV em português, o seu estilo e porque não se candidata por si.',
+            'intro' => 'As perguntas mais frequentes sobre o Job Scout.',
+        ],
+    ],
+
+    'demo' => [
+        'label' => 'Visita ao produto',
+        'play' => 'Reproduzir a visita',
+        'pause' => 'Pausar a visita',
+        'scenes' => [
+            ['label' => '1. Registo', 'title' => 'Conte o que fez', 'description' => 'Escreva como contaria a um amigo ou importe o CV. É dividido em factos, todos por confirmar até dizer que são verdadeiros.'],
+            ['label' => '2. Ajuste', 'title' => 'Veja que empregos se ajustam', 'description' => 'Anúncios de várias fontes, ou um que colar, são pontuados pelos factos confirmados, com razões e lacunas.'],
+            ['label' => '3. Rascunho', 'title' => 'Cada frase mostra a prova', 'description' => 'Um CV ou uma carta é escrito com os seus factos. Cada frase é verificada. O que não é sustentado é assinalado e não exportado.'],
+            ['label' => '4. Exportar', 'title' => 'Aprove e descarregue', 'description' => 'Escolha cor, tipo de letra e tom, ou o seu estilo. Aprove o rascunho e exporte em PDF ou Markdown.'],
+        ],
+        'story' => '«No último emprego migrei os nossos relatórios para Postgres e orientei dois juniores. Também liderei uma equipa de 12.»',
+        'becomes' => 'transforma-se em factos verificáveis',
+        'facts' => ['Migrei os relatórios para Postgres', 'Orientei dois programadores juniores', 'Liderei uma equipa de 12 engenheiros'],
+        'confirmed' => 'Confirmado',
+        'not_confirmed' => 'Por confirmar',
+        'searching' => 'A procurar nas suas fontes…',
+        'jobs' => ['Programador backend', 'Engenheiro de dados', 'Gestor de engenharia'],
+        'gap' => 'Lacuna detetada: nenhum facto confirmado sobre liderança de equipas.',
+        'sentences' => ['Migrei os nossos relatórios para Postgres.', 'Orientei dois programadores juniores.', 'Liderei uma equipa de 12 engenheiros.'],
+        'backed_by' => 'Sustentada por',
+        'flagged' => 'Assinalada: o facto correspondente não está confirmado.',
+        'chips' => ['Moderno', 'Letra serifada', 'Tom caloroso'],
+        'document' => 'Carta · Programador backend',
+        'checked' => 'Todas as frases verificadas',
+        'approved' => 'Aprovada',
+    ],
+
+    'llms' => [
+        'summary' => 'O Job Scout ajuda a encontrar empregos de acordo com a experiência real, ou parte de um anúncio colado, e redige um CV e uma carta em que cada afirmação assenta num facto confirmado.',
+    ],
+];

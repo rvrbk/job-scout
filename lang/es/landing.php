@@ -1,0 +1,162 @@
+<?php
+
+return [
+    'seo' => [
+        'title' => 'Job Scout: CV y carta de presentación con IA, cada afirmación verificada',
+        'description' => 'Encuentre empleos acordes con su experiencia real, o pegue una oferta, y redacte un CV y una carta donde cada afirmación se apoya en un hecho que usted ha confirmado.',
+        'how_to_name' => 'Cómo preparar una candidatura con Job Scout',
+        'how_to_description' => 'Cree un registro de hechos confirmados, encuentre un empleo y redacte un CV o una carta que solo diga lo que puede demostrar.',
+        'sub_category' => 'Búsqueda de empleo y redacción de CV',
+        'features' => [
+            'Registro de hechos sobre su experiencia confirmada',
+            'Búsqueda de empleo puntuada frente a su registro',
+            'Añadir una oferta pegando su texto o su enlace',
+            'CV y cartas con cada afirmación verificada frente a hechos confirmados',
+            'CV y carta generales sin una oferta concreta',
+            'Elección de color, tipografía y tono, o su propio estilo de escritura',
+            'Revisión y aprobación antes de exportar en PDF o Markdown',
+        ],
+    ],
+
+    'ui' => [
+        'home' => 'Inicio',
+        'dashboard' => 'Panel',
+        'login' => 'Iniciar sesión',
+        'register' => 'Registrarse',
+        'language' => 'Idioma',
+        'how_it_works' => 'Cómo funciona',
+        'features' => 'Funciones',
+        'faq' => 'Preguntas',
+        'guide' => 'CV a partir de una oferta',
+        'questions' => 'Preguntas',
+        'closing' => 'Empiece por los hechos y termine con un documento que puede defender.',
+        'credit_before' => 'una plataforma de',
+        'credit_after' => '',
+    ],
+
+    'home' => [
+        'headline' => 'Candidaturas que solo dicen lo que',
+        'headline_accent' => 'usted puede demostrar.',
+        'lead' => 'Encuentre empleos acordes con su experiencia real y redacte un CV y una carta donde cada afirmación se apoya en un hecho que usted ha confirmado.',
+        'body' => 'Usted anota lo que realmente ha hecho y confirma cada hecho. Job Scout busca ofertas, o lee la que usted pegue, y muestra cuánto encaja. Redacta un CV o una carta solo con sus hechos confirmados, comprueba cada frase y señala lo que no puede respaldar. Usted revisa, aprueba y descarga el PDF.',
+        'guide_link' => 'Guía: cómo hacer un CV a partir de una oferta',
+        'demo_heading' => 'Véalo en menos de un minuto',
+        'demo_lead' => 'Un recorrido por todo el proceso, desde unas frases sobre su trabajo hasta un PDF verificado.',
+        'points' => [
+            ['title' => 'Hechos, no relleno', 'description' => 'Cree un registro de lo que realmente ha hecho. Solo los hechos que confirme pueden aparecer en una candidatura.'],
+            ['title' => 'Empleos que encajan', 'description' => 'Job Scout busca en varias fuentes y puntúa cada oferta frente a su registro. También puede pegar cualquier oferta.'],
+            ['title' => 'Borradores fiables', 'description' => 'Cada frase del CV o de la carta se comprueba con los hechos que cita antes de la descarga. En su tono, para un empleo o en general.'],
+        ],
+    ],
+
+    'steps' => [
+        ['title' => 'Cree su registro', 'description' => 'Escriba lo que ha hecho o importe su CV. Se divide en puestos, proyectos, habilidades y hechos. Nada cuenta hasta que lo confirme.'],
+        ['title' => 'Encuentre o añada un empleo', 'description' => 'Busque en varias fuentes, o pegue o enlace una oferta. Cada una se puntúa frente a su registro, con los motivos y las carencias.'],
+        ['title' => 'Redacte con pruebas', 'description' => 'Genere un CV o una carta, para un empleo o en general. Cada frase se comprueba con el hecho que cita y las no respaldadas se señalan.'],
+        ['title' => 'Apruebe y descargue', 'description' => 'Elija color, tipografía y tono, o su propio estilo. Apruebe el borrador y expórtelo en PDF o Markdown. Nada se envía por usted.'],
+    ],
+
+    'faqs' => [
+        ['question' => '¿Qué es Job Scout?', 'answer' => 'Una aplicación web que encuentra empleos acordes con su experiencia real y redacta CV y cartas en los que cada afirmación se apoya en un hecho confirmado por usted.'],
+        ['question' => '¿Cómo evita Job Scout las afirmaciones inventadas?', 'answer' => 'Cada frase de un borrador cita los hechos de su registro que la respaldan. Job Scout la comprueba con ellos, y una frase sin ningún hecho confirmado se señala en lugar de exportarse.'],
+        ['question' => '¿Puedo usar una oferta que encontré en otro sitio?', 'answer' => 'Sí. Pegue el texto de la oferta o su enlace. Job Scout extrae el puesto, la empresa y los requisitos, la puntúa y la guarda con sus demás empleos.'],
+        ['question' => '¿Puede escribirse el CV en español?', 'answer' => 'Sí. Usted elige el idioma de cada CV o carta, entre ellos español, inglés, francés, portugués, neerlandés y alemán. Sus hechos pueden estar en otro idioma. La aplicación está en inglés.'],
+        ['question' => '¿Puede escribir con mi estilo?', 'answer' => 'Sí. Elija un tono o aporte una muestra de su escritura. La muestra solo influye en la redacción y nunca se usa como fuente de hechos.'],
+        ['question' => '¿Puedo crear un CV sin un empleo concreto?', 'answer' => 'Sí. Se puede redactar un CV o una carta general solo con su registro y adaptarlo después.'],
+        ['question' => '¿Job Scout envía candidaturas por mí?', 'answer' => 'No. Usted revisa y aprueba cada borrador y lo descarga en PDF o Markdown. Nada se envía en su nombre.'],
+    ],
+
+    'pages' => [
+        'cv-from-job-ad' => [
+            'title' => 'Cómo hacer un CV a partir de una oferta de empleo',
+            'heading' => 'Cómo hacer un CV a partir de una oferta de empleo',
+            'description' => 'Convierta una oferta en un CV adaptado sin inventar nada: cinco pasos, un ejemplo breve y cómo verificar cada afirmación.',
+            'intro' => 'Una oferta le dice lo que la empresa quiere leer. No dice lo que usted ha hecho. Un buen CV es lo que ambas cosas tienen en común, y nada más.',
+            'sections' => [
+                ['heading' => 'Divida la oferta en requisitos', 'body' => 'Ponga cada tarea y cada exigencia en una línea. Distinga lo imprescindible de lo deseable. Los lemas de la empresa no son requisitos.'],
+                ['heading' => 'Anote lo que realmente ha hecho', 'body' => 'Escriba hechos sueltos: qué hizo, dónde y con qué. Añada una cifra solo si la conoce y puede explicarla.'],
+                ['heading' => 'Relacione hechos y requisitos', 'body' => 'Ponga junto a cada requisito los hechos que responden a él. Un requisito sin nada al lado es una carencia. Déjela así.'],
+                ['heading' => 'Escriba cada línea a partir de un hecho', 'body' => 'Empiece por las mejores coincidencias y use las palabras de la oferta cuando sean ciertas en su caso. No convierta «ayudé en» en «dirigí».'],
+                ['heading' => 'Compruebe cada frase', 'body' => 'Para cada frase, pregúntese qué hecho la respalda y si podría explicarla en una entrevista. Si no, cámbiela o quítela.'],
+            ],
+            'example' => [
+                'heading' => 'Un ejemplo breve',
+                'intro' => 'Una oferta y una candidatura inventadas, para mostrar el método.',
+                'ad_label' => 'La oferta pide',
+                'ad' => ['Atender a clientes por correo y teléfono', 'Experiencia con un sistema de tickets', 'Formar a nuevos compañeros', 'Alemán fluido'],
+                'facts_label' => 'Los hechos confirmados',
+                'facts' => ['Respondí correos y llamadas de clientes de una tienda en línea', 'Usé Zendesk a diario', 'Escribí el artículo de ayuda sobre devoluciones'],
+                'lines_label' => 'El borrador, frase a frase',
+                'supported_label' => 'Respaldada por',
+                'flagged_label' => 'Señalada',
+                'lines' => [
+                    ['text' => 'Atendí a clientes de una tienda en línea por correo y teléfono.', 'supported' => true, 'note' => 'Respondí correos y llamadas de clientes de una tienda en línea'],
+                    ['text' => 'Gestioné a diario tickets de clientes en Zendesk.', 'supported' => false, 'note' => 'El hecho dice que se usaba Zendesk a diario, no que se gestionaran tickets en él. Confírmelo primero o diga menos.'],
+                    ['text' => 'Formé a nuevos compañeros.', 'supported' => false, 'note' => 'Ningún hecho confirmado lo dice. Un artículo de ayuda no es formación.'],
+                ],
+                'outcome' => 'La primera frase se queda. La segunda pasa a ser «Usé Zendesk a diario». La tercera se elimina. El alemán figura como carencia, para saberlo antes de la entrevista.',
+            ],
+            'cta' => [
+                'heading' => 'O pegue la oferta en Job Scout',
+                'body' => 'Pegue el texto de la oferta o su enlace. Job Scout la puntúa frente a sus hechos confirmados, redacta el CV solo con ellos, comprueba cada frase y señala lo que no puede respaldar. Buscar y añadir empleos es gratis; redactar documentos requiere una suscripción. La aplicación está en inglés; el CV puede estar en español.',
+            ],
+        ],
+        'how-it-works' => [
+            'title' => 'Cómo funciona Job Scout',
+            'heading' => 'Cómo funciona Job Scout',
+            'description' => 'Cree un registro de hechos confirmados, encuentre o añada un empleo y redacte un CV o una carta con cada frase verificada.',
+            'intro' => 'Job Scout convierte lo que realmente ha hecho en candidaturas que puede defender. Este es el proceso completo, de unas frases a un PDF verificado.',
+        ],
+        'features' => [
+            'title' => 'Funciones',
+            'heading' => 'Qué hace Job Scout',
+            'description' => 'Registro de hechos, empleos puntuados según su experiencia, sus propias ofertas, CV y cartas verificados, en su tono, en PDF o Markdown.',
+            'intro' => 'Todo en Job Scout parte de una regla: una candidatura solo puede decir lo que usted puede demostrar.',
+            'sections' => [
+                ['heading' => 'Registro de hechos', 'body' => 'Escriba lo que ha hecho o importe su CV. Se divide en puestos, proyectos, habilidades y hechos, y nada cuenta hasta que lo confirme.'],
+                ['heading' => 'Empleos puntuados según su perfil', 'body' => 'Las ofertas se reúnen de varias fuentes y se puntúan frente a su registro, con los motivos y las carencias.'],
+                ['heading' => 'Sus propias ofertas', 'body' => 'Pegue el texto de una oferta o su enlace. Se extraen el puesto, la empresa y los requisitos, y se guarda con las demás.'],
+                ['heading' => 'Borradores con pruebas', 'body' => 'Redacte un CV o una carta para una oferta, o en general. Cada frase cita los hechos que la respaldan y se comprueba. Una frase sin hecho confirmado se señala en lugar de exportarse.'],
+                ['heading' => 'Su tono y su aspecto', 'body' => 'Elija color, tipografía y tono, o aporte una muestra de su escritura. Solo influye en la redacción y nunca es fuente de hechos.'],
+                ['heading' => 'Revisar, aprobar, descargar', 'body' => 'Usted revisa cada borrador y lo aprueba antes de exportarlo en PDF o Markdown. No se envía nada a nadie en su nombre.'],
+            ],
+        ],
+        'faq' => [
+            'title' => 'Preguntas frecuentes',
+            'heading' => 'Preguntas frecuentes',
+            'description' => 'Respuestas sobre Job Scout: afirmaciones inventadas, sus propias ofertas, CV en español, su estilo y por qué no envía candidaturas.',
+            'intro' => 'Las preguntas más habituales sobre Job Scout.',
+        ],
+    ],
+
+    'demo' => [
+        'label' => 'Recorrido por el producto',
+        'play' => 'Reproducir el recorrido',
+        'pause' => 'Pausar el recorrido',
+        'scenes' => [
+            ['label' => '1. Registro', 'title' => 'Cuente lo que ha hecho', 'description' => 'Escríbalo como a un amigo o importe su CV. Se divide en hechos, todos sin confirmar hasta que diga que son ciertos.'],
+            ['label' => '2. Encaje', 'title' => 'Vea qué empleos encajan', 'description' => 'Las ofertas de varias fuentes, o una que usted pegue, se puntúan según sus hechos confirmados, con motivos y carencias.'],
+            ['label' => '3. Borrador', 'title' => 'Cada frase muestra su prueba', 'description' => 'Se redacta un CV o una carta con sus hechos. Cada frase se comprueba. Lo no respaldado se señala y no se exporta.'],
+            ['label' => '4. Exportar', 'title' => 'Apruebe y descargue', 'description' => 'Elija color, tipografía y tono, o su estilo. Apruebe el borrador y expórtelo en PDF o Markdown.'],
+        ],
+        'story' => '«En mi último trabajo migré nuestros informes a Postgres y orienté a dos juniors. También dirigí un equipo de 12.»',
+        'becomes' => 'se convierte en hechos comprobables',
+        'facts' => ['Migré los informes a Postgres', 'Orienté a dos desarrolladores junior', 'Dirigí un equipo de 12 ingenieros'],
+        'confirmed' => 'Confirmado',
+        'not_confirmed' => 'Sin confirmar',
+        'searching' => 'Buscando en sus fuentes…',
+        'jobs' => ['Desarrollador backend', 'Ingeniero de datos', 'Responsable de ingeniería'],
+        'gap' => 'Carencia detectada: ningún hecho confirmado sobre dirección de equipos.',
+        'sentences' => ['Migré nuestros informes a Postgres.', 'Orienté a dos desarrolladores junior.', 'Dirigí un equipo de 12 ingenieros.'],
+        'backed_by' => 'Respaldada por',
+        'flagged' => 'Señalada: el hecho correspondiente no está confirmado.',
+        'chips' => ['Moderno', 'Letra con serifa', 'Tono cercano'],
+        'document' => 'Carta · Desarrollador backend',
+        'checked' => 'Todas las frases comprobadas',
+        'approved' => 'Aprobada',
+    ],
+
+    'llms' => [
+        'summary' => 'Job Scout ayuda a encontrar empleos acordes con la experiencia real, o parte de una oferta pegada, y redacta un CV y una carta donde cada afirmación se apoya en un hecho confirmado.',
+    ],
+];

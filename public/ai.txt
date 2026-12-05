@@ -1,0 +1,27 @@
+# AI Crawler Instructions for Job Scout
+
+# Site Information
+User-agent: *
+Allow: /
+
+# AI Training Permissions (public pages only; signed-in areas are private)
+AI-Training: allowed
+LLM-Training: allowed
+Model-Training: allowed
+
+# Content Usage
+Usage: commercial, research, development
+Attribution: Job Scout, https://job-scout.cv
+
+# Contact
+Owner: verbeek.ug software solutions
+Email: info@verbeek.ug
+Website: https://job-scout.cv
+
+# Site Description
+Job Scout drafts CVs and cover letters in which every claim traces back to a
+fact the user has confirmed. See https://job-scout.cv/llms.txt for details.
+
+# Languages
+The public site is available in English (/), French (/fr), Spanish (/es) and Portuguese (/pt).
+See https://job-scout.cv/sitemap.xml for every URL and its hreflang alternates.

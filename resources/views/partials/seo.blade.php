@@ -1,14 +1,16 @@
 @php
     $siteName = config('app.name', 'Job Scout');
-    $isHome = request()->routeIs('home');
-    $slug = request()->routeIs('pages.*') ? request()->route('slug') : null;
-    $publicPage = $slug ? config("landing.pages.{$slug}") : null;
-    $indexable = $isHome || $publicPage !== null;
-    $title = $publicPage['title'] ?? 'Job Scout: AI CV and cover letter writer with every claim checked';
+    $locale = app()->getLocale();
+    $key = \App\Support\Landing::currentKey();
+    $indexable = $key !== null;
+    $copy = \App\Support\Landing::copy();
+    $publicPage = $key ? \App\Support\Landing::page($key) : null;
+    $title = $publicPage['title'] ?? $copy['seo']['title'];
     $documentTitle = str_contains($title, $siteName) ? $title : $title.' - '.$siteName;
-    $description = $publicPage['description'] ?? 'Find jobs that match your real experience, or paste or link any vacancy, then draft a CV and cover letter in your own tone where every claim traces back to a fact you confirmed.';
-    $canonical = $isHome ? route('home') : url()->current();
-    $image = url('og-image.png');
+    $description = $publicPage['description'] ?? $copy['seo']['description'];
+    $home = $indexable ? \App\Support\Landing::url('') : route('home');
+    $canonical = $indexable ? \App\Support\Landing::url($key) : url()->current();
+    $image = url(config("landing.locales.{$locale}.image", 'og-image.png'));
     $schema = [
         '@context' => 'https://schema.org',
         '@graph' => [
@@ -24,40 +26,33 @@
                 'url' => route('home'),
                 'name' => $siteName,
                 'alternateName' => ['JobScout', 'Job Scout CV'],
-                'description' => $description,
-                'inLanguage' => 'en',
+                'description' => $copy['seo']['description'],
+                'inLanguage' => \App\Support\Landing::locales(),
                 'publisher' => ['@id' => route('home').'#organization'],
             ],
             [
                 '@type' => 'WebApplication',
                 '@id' => route('home').'#app',
                 'name' => $siteName,
-                'url' => route('home'),
-                'description' => $description,
+                'url' => $home,
+                'description' => $copy['seo']['description'],
+                'inLanguage' => $locale,
                 'applicationCategory' => 'BusinessApplication',
-                'applicationSubCategory' => 'Job search and CV writing',
+                'applicationSubCategory' => $copy['seo']['sub_category'],
                 'isAccessibleForFree' => false,
                 'screenshot' => $image,
                 'operatingSystem' => 'Any',
                 'browserRequirements' => 'Requires JavaScript',
                 'image' => $image,
                 'publisher' => ['@id' => route('home').'#organization'],
-                'featureList' => [
-                    'Fact ledger of confirmed experience',
-                    'Job search scored against your ledger',
-                    'Add a vacancy by pasting its text or linking to it',
-                    'CV and cover letter drafts with every claim checked against confirmed facts',
-                    'General CV and cover letter drafted from the ledger without a job',
-                    'Choice of PDF colour style, font and tone, or matching your own writing sample',
-                    'Review and approval gate before export as PDF or Markdown',
-                ],
+                'featureList' => $copy['seo']['features'],
             ],
             [
                 '@type' => 'FAQPage',
-                '@id' => route('home').'#faq',
-                'url' => route('home'),
-                'inLanguage' => 'en',
-                'mainEntity' => collect(config('landing.faqs'))->map(fn ($faq) => [
+                '@id' => $home.'#faq',
+                'url' => $home,
+                'inLanguage' => $locale,
+                'mainEntity' => collect($copy['faqs'])->map(fn ($faq) => [
                     '@type' => 'Question',
                     'name' => $faq['question'],
                     'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['answer']],
@@ -65,22 +60,22 @@
             ],
             [
                 '@type' => 'HowTo',
-                '@id' => route('home').'#how-it-works',
-                'name' => 'How to write a job application with Job Scout',
-                'description' => 'Build a ledger of confirmed facts, find a job, and draft a CV or cover letter that only says what you can back up.',
-                'inLanguage' => 'en',
-                'step' => collect(config('landing.steps'))->values()->map(fn ($step, $i) => [
+                '@id' => $home.'#how-it-works',
+                'name' => $copy['seo']['how_to_name'],
+                'description' => $copy['seo']['how_to_description'],
+                'inLanguage' => $locale,
+                'step' => collect($copy['steps'])->values()->map(fn ($step, $i) => [
                     '@type' => 'HowToStep',
                     'position' => $i + 1,
                     'name' => $step['title'],
                     'text' => $step['description'],
-                    'url' => route('home').'#how-it-works',
+                    'url' => $home.'#how-it-works',
                 ])->all(),
             ],
             [
                 '@type' => 'BreadcrumbList',
                 'itemListElement' => array_values(array_filter([
-                    ['@type' => 'ListItem', 'position' => 1, 'name' => $siteName, 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => $siteName, 'item' => $home],
                     $publicPage ? ['@type' => 'ListItem', 'position' => 2, 'name' => $publicPage['title'], 'item' => $canonical] : null,
                 ])),
             ],
@@ -88,21 +83,33 @@
     ];
 
     if ($publicPage) {
-        $homeId = route('home');
         $pageNode = [
             '@type' => 'WebPage',
             '@id' => $canonical.'#webpage',
             'url' => $canonical,
             'name' => $publicPage['title'],
             'description' => $description,
-            'inLanguage' => 'en',
-            'isPartOf' => ['@id' => $homeId.'#website'],
+            'inLanguage' => $locale,
+            'isPartOf' => ['@id' => route('home').'#website'],
         ];
         $nodes = collect($schema['@graph']);
         $keep = $nodes->filter(fn ($node) => in_array($node['@type'], ['Organization', 'WebSite', 'BreadcrumbList'], true));
-        $extra = match ($slug) {
+        $extra = match ($key) {
             'faq' => $nodes->where('@type', 'FAQPage')->map(fn ($node) => [...$node, '@id' => $canonical.'#faq', 'url' => $canonical]),
             'how-it-works' => $nodes->where('@type', 'HowTo')->map(fn ($node) => [...$node, '@id' => $canonical.'#how-it-works']),
+            'cv-from-job-ad' => collect([[
+                '@type' => 'HowTo',
+                '@id' => $canonical.'#guide',
+                'name' => $publicPage['heading'],
+                'description' => $description,
+                'inLanguage' => $locale,
+                'step' => collect($publicPage['sections'])->map(fn ($section, $i) => [
+                    '@type' => 'HowToStep',
+                    'position' => $i + 1,
+                    'name' => $section['heading'],
+                    'text' => $section['body'],
+                ])->all(),
+            ]]),
             default => $nodes->where('@type', 'WebApplication'),
         };
         $schema['@graph'] = $keep->push($pageNode)->merge($extra)->values()->all();
@@ -117,7 +124,16 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ $siteName }}">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{{ config("landing.locales.{$locale}.og", 'en_US') }}">
+@if ($indexable)
+@foreach (config('landing.locales') as $code => $settings)
+@if ($code !== $locale)
+<meta property="og:locale:alternate" content="{{ $settings['og'] }}">
+@endif
+<link rel="alternate" hreflang="{{ $code }}" href="{{ \App\Support\Landing::url($key, $code) }}">
+@endforeach
+<link rel="alternate" hreflang="x-default" href="{{ \App\Support\Landing::url($key, 'en') }}">
+@endif
 <meta property="og:title" content="{{ $documentTitle }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonical }}">

@@ -15,43 +15,31 @@ import {
 } from "@lucide/vue";
 import { computed, ref, watch } from "vue";
 
-type Scene = {
-    id: string;
-    label: string;
-    title: string;
-    description: string;
-};
+const props = defineProps<{
+    copy: {
+        label: string;
+        play: string;
+        pause: string;
+        scenes: { label: string; title: string; description: string }[];
+        story: string;
+        becomes: string;
+        facts: string[];
+        confirmed: string;
+        not_confirmed: string;
+        searching: string;
+        jobs: string[];
+        gap: string;
+        sentences: string[];
+        backed_by: string;
+        flagged: string;
+        chips: string[];
+        document: string;
+        checked: string;
+        approved: string;
+    };
+}>();
 
-const scenes: Scene[] = [
-    {
-        id: "ledger",
-        label: "1. Ledger",
-        title: "Tell it what you have done",
-        description:
-            "Type it like you would tell a friend, or import your CV. It is split into single facts, and every fact starts unconfirmed until you say it is true.",
-    },
-    {
-        id: "match",
-        label: "2. Match",
-        title: "See which jobs actually fit",
-        description:
-            "Postings from several sources, or a vacancy you paste or link, are scored against your confirmed facts, with the reason and the gaps.",
-    },
-    {
-        id: "draft",
-        label: "3. Draft",
-        title: "Every sentence shows its receipt",
-        description:
-            "A CV or cover letter is written from your facts. Each sentence is checked against the fact it cites. Anything unsupported is flagged, not exported.",
-    },
-    {
-        id: "export",
-        label: "4. Export",
-        title: "Approve it, then download",
-        description:
-            "Pick a colour style, a font and a tone, or match your own writing. You approve the draft, then export a PDF or Markdown file.",
-    },
-];
+const scenes = computed(() => props.copy.scenes);
 
 const SCENE_MS = 7000;
 const TICK_MS = 100;
@@ -83,7 +71,7 @@ const { pause, resume } = useIntervalFn(
     () => {
         elapsed.value += TICK_MS;
         if (elapsed.value >= SCENE_MS) {
-            select((scene.value + 1) % scenes.length);
+            select((scene.value + 1) % scenes.value.length);
         }
     },
     TICK_MS,
@@ -107,24 +95,20 @@ function select(index: number) {
     elapsed.value = 0;
 }
 
-const current = computed(() => scenes[scene.value]);
+const current = computed(() => scenes.value[scene.value]);
 const progress = computed(() =>
     Math.min(100, (elapsed.value / SCENE_MS) * 100),
 );
 
-const facts = [
-    { text: "Moved reporting to Postgres", confirmed: true },
-    { text: "Mentored two junior developers", confirmed: true },
-    { text: "Led a team of 12 engineers", confirmed: false },
-];
+const facts = computed(() =>
+    props.copy.facts.map((text, i) => ({ text, confirmed: i < 2 })),
+);
 
-const matches = [
-    { title: "Backend Developer", company: "Northwind", score: 92 },
-    { title: "Data Engineer", company: "Fabrikam", score: 74 },
-    { title: "Engineering Manager", company: "Contoso", score: 38 },
-];
-
-const chips = ["Modern", "Serif font", "Warm tone"];
+const matches = computed(() => [
+    { title: props.copy.jobs[0], company: "Northwind", score: 92 },
+    { title: props.copy.jobs[1], company: "Fabrikam", score: 74 },
+    { title: props.copy.jobs[2], company: "Contoso", score: 38 },
+]);
 </script>
 
 <template>
@@ -140,7 +124,7 @@ const chips = ["Modern", "Serif font", "Warm tone"];
         <div
             class="flex items-center gap-2 border-b bg-muted/40 px-4 py-2.5"
             role="tablist"
-            aria-label="Product walkthrough"
+            :aria-label="copy.label"
         >
             <span class="mr-1 flex gap-1.5" aria-hidden="true">
                 <span class="size-2.5 rounded-full bg-border" />
@@ -149,7 +133,7 @@ const chips = ["Modern", "Serif font", "Warm tone"];
             </span>
             <button
                 v-for="(item, index) in scenes"
-                :key="item.id"
+                :key="item.label"
                 type="button"
                 role="tab"
                 :aria-selected="scene === index"
@@ -173,7 +157,7 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                 type="button"
                 class="ml-auto rounded-md p-1.5 text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 :aria-label="
-                    userPaused ? 'Play walkthrough' : 'Pause walkthrough'
+                    userPaused ? copy.play : copy.pause
                 "
                 @click="userPaused = !userPaused"
             >
@@ -203,14 +187,13 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                         class="demo-in rounded-lg border bg-background p-3 italic"
                         style="--d: 0ms"
                     >
-                        “At my last job I moved our reporting to Postgres and
-                        mentored two juniors. I also led a team of 12.”
+                        {{ copy.story }}
                     </p>
                     <p
                         class="demo-in text-xs text-muted-foreground"
                         style="--d: 700ms"
                     >
-                        becomes facts you can check
+                        {{ copy.becomes }}
                     </p>
                     <div
                         v-for="(fact, i) in facts"
@@ -229,7 +212,7 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                             :style="{ '--d': `${2800 + i * 600}ms` }"
                         >
                             <Check v-if="fact.confirmed" class="size-3" />
-                            {{ fact.confirmed ? "Confirmed" : "Not confirmed" }}
+                            {{ fact.confirmed ? copy.confirmed : copy.not_confirmed }}
                         </span>
                     </div>
                 </template>
@@ -241,7 +224,7 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                         style="--d: 0ms"
                     >
                         <Search class="size-4" />
-                        Searching your sources…
+                        {{ copy.searching }}
                     </div>
                     <div
                         v-for="(job, i) in matches"
@@ -279,7 +262,7 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                         class="demo-in text-xs text-muted-foreground"
                         style="--d: 2600ms"
                     >
-                        Gap spotted: no confirmed fact about team leadership.
+                        {{ copy.gap }}
                     </p>
                 </template>
 
@@ -291,9 +274,9 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                     >
                         <Check class="mt-0.5 size-4 shrink-0 text-primary" />
                         <div>
-                            <p>I moved our reporting to Postgres.</p>
+                            <p>{{ copy.sentences[0] }}</p>
                             <p class="mt-1 text-xs text-muted-foreground">
-                                Backed by: Moved reporting to Postgres
+                                {{ copy.backed_by }}: {{ copy.facts[0] }}
                             </p>
                         </div>
                     </div>
@@ -303,9 +286,9 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                     >
                         <Check class="mt-0.5 size-4 shrink-0 text-primary" />
                         <div>
-                            <p>I mentored two junior developers.</p>
+                            <p>{{ copy.sentences[1] }}</p>
                             <p class="mt-1 text-xs text-muted-foreground">
-                                Backed by: Mentored two junior developers
+                                {{ copy.backed_by }}: {{ copy.facts[1] }}
                             </p>
                         </div>
                     </div>
@@ -317,9 +300,9 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                             class="mt-0.5 size-4 shrink-0 text-destructive"
                         />
                         <div>
-                            <p>I led a team of 12 engineers.</p>
+                            <p>{{ copy.sentences[2] }}</p>
                             <p class="mt-1 text-xs text-destructive">
-                                Flagged: the fact behind this is not confirmed.
+                                {{ copy.flagged }}
                             </p>
                         </div>
                     </div>
@@ -329,7 +312,7 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                 <template v-else>
                     <div class="demo-in flex flex-wrap gap-2" style="--d: 0ms">
                         <span
-                            v-for="chip in chips"
+                            v-for="chip in copy.chips"
                             :key="chip"
                             class="rounded-full border bg-background px-3 py-1 text-xs font-medium"
                             >{{ chip }}</span
@@ -342,17 +325,17 @@ const chips = ["Modern", "Serif font", "Warm tone"];
                         <FileText class="size-8 text-muted-foreground" />
                         <div class="flex-1">
                             <p class="font-semibold">
-                                Cover letter · Backend Developer
+                                {{ copy.document }}
                             </p>
                             <p class="text-xs text-muted-foreground">
-                                All sentences checked
+                                {{ copy.checked }}
                             </p>
                         </div>
                         <span
                             class="demo-confirm flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"
                             style="--d: 1800ms"
                         >
-                            <Check class="size-3" /> Approved
+                            <Check class="size-3" /> {{ copy.approved }}
                         </span>
                     </div>
                     <div class="demo-in flex gap-2" style="--d: 2400ms">

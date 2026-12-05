@@ -13,6 +13,7 @@ void createInertiaApp({
     layout: (name) => {
         switch (true) {
             case name === 'Welcome':
+            case name === 'PublicPage':
                 return null;
             case name.startsWith('auth/'):
                 return AuthLayout;
@@ -43,6 +44,13 @@ initializeTheme();
 
 // This will listen for flash toast data from the server...
 initializeFlashToast();
+
+// The public pages come in several languages: keep <html lang> right across Inertia visits...
+router.on('navigate', (event) => {
+    const locale = String(event.detail.page.props.locale ?? 'en');
+    document.documentElement.lang = locale;
+    window.setCookieConsentLanguage?.(locale);
+});
 
 // Inertia navigates without full page loads, so send each visit as a GA page view...
 router.on('navigate', (event) => {

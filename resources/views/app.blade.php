@@ -57,9 +57,12 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         <x-inertia::head>
-            <title>{{ request()->routeIs('home')
-                ? 'Job Scout: AI CV and cover letter writer with every claim checked'
-                : (request()->routeIs('pages.*') ? config('landing.pages.'.request()->route('slug').'.title').' - Job Scout' : config('app.name', 'Job Scout')) }}</title>
+            @php($landingKey = \App\Support\Landing::currentKey())
+            <title>{{ match ($landingKey) {
+                null => config('app.name', 'Job Scout'),
+                '' => trans('landing.seo.title'),
+                default => trans("landing.pages.{$landingKey}.title").' - Job Scout',
+            } }}</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

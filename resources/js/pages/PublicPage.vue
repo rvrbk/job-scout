@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
-import PlatformCredit from '@/components/PlatformCredit.vue';
+import JobAdExample from '@/components/landing/JobAdExample.vue';
+import LandingFooter from '@/components/landing/LandingFooter.vue';
+import type { Language, Links, Ui } from '@/components/landing/types';
 import { Button } from '@/components/ui/button';
-import { home, login, register } from '@/routes';
+import { login, register } from '@/routes';
 
 defineProps<{
     page: {
@@ -14,14 +16,13 @@ defineProps<{
         intro: string;
         numbered: boolean;
         sections: { heading: string; body: string }[];
+        example?: InstanceType<typeof JobAdExample>['$props']['example'];
+        cta?: { heading: string; body: string };
     };
+    ui: Ui;
+    links: Links;
+    languages: Language[];
 }>();
-
-const links = [
-    { href: '/how-it-works', label: 'How it works' },
-    { href: '/features', label: 'Features' },
-    { href: '/faq', label: 'FAQ' },
-];
 </script>
 
 <template>
@@ -29,7 +30,7 @@ const links = [
 
     <div class="flex min-h-screen flex-col bg-background text-foreground">
         <header class="mx-auto flex w-full max-w-5xl items-center justify-between p-6">
-            <Link :href="home()" class="flex items-center gap-2.5">
+            <Link :href="links.home" class="flex items-center gap-2.5">
                 <div class="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
                     <AppLogoIcon class="size-5" />
                 </div>
@@ -37,10 +38,10 @@ const links = [
             </Link>
             <nav class="flex items-center gap-2">
                 <Button as-child variant="ghost">
-                    <Link :href="login()">Log in</Link>
+                    <Link :href="login()">{{ ui.login }}</Link>
                 </Button>
                 <Button as-child>
-                    <Link :href="register()">Sign up</Link>
+                    <Link :href="register()">{{ ui.register }}</Link>
                 </Button>
             </nav>
         </header>
@@ -60,19 +61,17 @@ const links = [
                 </li>
             </component>
 
+            <JobAdExample v-if="page.example" :example="page.example" />
+
             <section class="flex flex-col items-start gap-4 rounded-2xl border bg-card p-8">
-                <h2 class="text-2xl font-bold tracking-tight">Start with the facts, finish with a document you can stand behind.</h2>
+                <h2 class="text-2xl font-bold tracking-tight">{{ page.cta?.heading ?? ui.closing }}</h2>
+                <p v-if="page.cta" class="text-muted-foreground">{{ page.cta.body }}</p>
                 <Button as-child size="lg">
-                    <Link :href="register()">Sign up</Link>
+                    <Link :href="register()">{{ ui.register }}</Link>
                 </Button>
             </section>
         </main>
 
-        <footer class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 p-6">
-            <nav class="flex gap-4 text-sm text-muted-foreground">
-                <Link v-for="link in links" :key="link.href" :href="link.href" class="hover:text-foreground">{{ link.label }}</Link>
-            </nav>
-            <PlatformCredit />
-        </footer>
+        <LandingFooter :ui="ui" :links="links" :languages="languages" />
     </div>
 </template>

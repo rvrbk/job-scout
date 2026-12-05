@@ -2,36 +2,38 @@
 import { Head, Link } from "@inertiajs/vue3";
 import LandingDemo from "@/components/LandingDemo.vue";
 import AppLogoIcon from "@/components/AppLogoIcon.vue";
-import PlatformCredit from "@/components/PlatformCredit.vue";
+import LandingFooter from "@/components/landing/LandingFooter.vue";
+import type { Language, Links, Ui } from "@/components/landing/types";
 import { Button } from "@/components/ui/button";
 import { dashboard, login, register } from "@/routes";
 
-const points = [
-    {
-        title: "Facts, not fluff",
-        description:
-            "Build a ledger of what you have really done. Only the facts you confirm can end up in an application.",
-    },
-    {
-        title: "Jobs that fit you",
-        description:
-            "Job Scout searches several sources and scores every posting against your ledger. Or paste or link any vacancy yourself.",
-    },
-    {
-        title: "Drafts you can trust",
-        description:
-            "Every sentence of a CV or cover letter is checked against the facts it cites before you can download it. In your tone, for a job or in general.",
-    },
-];
+type Item = { title: string; description: string };
 
 defineProps<{
-    steps: { title: string; description: string }[];
-    faqs: { question: string; answer: string }[];
+    copy: {
+        seo: { title: string };
+        ui: Ui;
+        home: {
+            headline: string;
+            headline_accent: string;
+            lead: string;
+            body: string;
+            guide_link: string;
+            demo_heading: string;
+            demo_lead: string;
+            points: Item[];
+        };
+        steps: Item[];
+        faqs: { question: string; answer: string }[];
+        demo: InstanceType<typeof LandingDemo>["$props"]["copy"];
+    };
+    links: Links;
+    languages: Language[];
 }>();
 </script>
 
 <template>
-    <Head title="Job Scout: AI CV and cover letter writer with every claim checked" />
+    <Head :title="copy.seo.title" />
 
     <div class="flex min-h-screen flex-col bg-background text-foreground">
         <header
@@ -49,14 +51,14 @@ defineProps<{
             </div>
             <nav class="flex items-center gap-2">
                 <Button v-if="$page.props.auth.user" as-child>
-                    <Link :href="dashboard()">Dashboard</Link>
+                    <Link :href="dashboard()">{{ copy.ui.dashboard }}</Link>
                 </Button>
                 <template v-else>
                     <Button as-child variant="ghost">
-                        <Link :href="login()">Log in</Link>
+                        <Link :href="login()">{{ copy.ui.login }}</Link>
                     </Button>
                     <Button as-child>
-                        <Link :href="register()">Sign up</Link>
+                        <Link :href="register()">{{ copy.ui.register }}</Link>
                     </Button>
                 </template>
             </nav>
@@ -69,41 +71,33 @@ defineProps<{
                 <h1
                     class="text-4xl leading-tight font-bold tracking-tight sm:text-5xl"
                 >
-                    Applications that only say what
-                    <span class="text-primary">you can back up.</span>
+                    {{ copy.home.headline }}
+                    <span class="text-primary">{{ copy.home.headline_accent }}</span>
                 </h1>
-                <p class="text-lg text-muted-foreground">
-                    Find jobs that match your real experience, then draft a CV
-                    and cover letter where every claim traces back to a fact you
-                    confirmed.
-                </p>
-                <p class="text-muted-foreground">
-                    You write down what you have actually done, and confirm each
-                    fact. Job Scout then finds vacancies, or reads one you paste
-                    or link, and shows how well you fit. It drafts a CV or cover
-                    letter from your confirmed facts only, checks every sentence
-                    against the fact behind it, and flags anything it cannot
-                    back up. You review, approve and download it as a PDF.
+                <p class="text-lg text-muted-foreground">{{ copy.home.lead }}</p>
+                <p class="text-muted-foreground">{{ copy.home.body }}</p>
+                <p>
+                    <Link :href="links['cv-from-job-ad']" class="font-medium text-primary underline-offset-4 hover:underline">{{ copy.home.guide_link }}</Link>
                 </p>
                 <div
                     v-if="!$page.props.auth.user"
                     class="flex flex-wrap gap-3 pt-2"
                 >
                     <Button as-child size="lg">
-                        <Link :href="register()">Sign up</Link>
+                        <Link :href="register()">{{ copy.ui.register }}</Link>
                     </Button>
                     <Button as-child size="lg" variant="outline">
-                        <Link :href="login()">Log in</Link>
+                        <Link :href="login()">{{ copy.ui.login }}</Link>
                     </Button>
                 </div>
             </section>
 
             <ul class="grid gap-4 md:grid-cols-3">
                 <li
-                    v-for="point in points"
+                    v-for="(point, index) in copy.home.points"
                     :key="point.title"
                     class="reveal space-y-2 rounded-xl border bg-card p-5"
-                    :style="{ '--i': points.indexOf(point) }"
+                    :style="{ '--i': index }"
                 >
                     <h2 class="text-lg font-bold">{{ point.title }}</h2>
                     <p class="text-sm text-muted-foreground">
@@ -118,14 +112,11 @@ defineProps<{
                         id="demo-heading"
                         class="text-2xl font-bold tracking-tight sm:text-3xl"
                     >
-                        See it work in under a minute
+                        {{ copy.home.demo_heading }}
                     </h2>
-                    <p class="text-muted-foreground">
-                        A guided walkthrough of the whole flow, from a few
-                        sentences about your work to a checked PDF.
-                    </p>
+                    <p class="text-muted-foreground">{{ copy.home.demo_lead }}</p>
                 </div>
-                <LandingDemo />
+                <LandingDemo :copy="copy.demo" />
             </section>
 
             <section aria-labelledby="how-it-works" class="space-y-5">
@@ -133,11 +124,11 @@ defineProps<{
                     id="how-it-works"
                     class="text-2xl font-bold tracking-tight sm:text-3xl"
                 >
-                    How it works
+                    {{ copy.ui.how_it_works }}
                 </h2>
                 <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                     <li
-                        v-for="(step, index) in steps"
+                        v-for="(step, index) in copy.steps"
                         :key="step.title"
                         class="reveal space-y-2 rounded-xl border bg-card p-5"
                         :style="{ '--i': index }"
@@ -159,11 +150,11 @@ defineProps<{
                     id="faq-heading"
                     class="text-2xl font-bold tracking-tight sm:text-3xl"
                 >
-                    Questions
+                    {{ copy.ui.questions }}
                 </h2>
                 <div class="divide-y rounded-xl border bg-card">
                     <details
-                        v-for="faq in faqs"
+                        v-for="faq in copy.faqs"
                         :key="faq.question"
                         class="group p-5"
                     >
@@ -189,25 +180,17 @@ defineProps<{
                 class="reveal flex flex-col items-start gap-4 rounded-2xl border bg-card p-8"
             >
                 <h2 class="text-2xl font-bold tracking-tight">
-                    Start with the facts, finish with a document you can stand
-                    behind.
+                    {{ copy.ui.closing }}
                 </h2>
                 <div class="flex flex-wrap gap-3">
                     <Button as-child size="lg">
-                        <Link :href="register()">Sign up</Link>
+                        <Link :href="register()">{{ copy.ui.register }}</Link>
                     </Button>
                 </div>
             </section>
         </main>
 
-        <footer class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 p-6">
-            <nav class="flex gap-4 text-sm text-muted-foreground">
-                <Link href="/how-it-works" class="hover:text-foreground">How it works</Link>
-                <Link href="/features" class="hover:text-foreground">Features</Link>
-                <Link href="/faq" class="hover:text-foreground">FAQ</Link>
-            </nav>
-            <PlatformCredit />
-        </footer>
+        <LandingFooter :ui="copy.ui" :links="links" :languages="languages" />
     </div>
 </template>
 
