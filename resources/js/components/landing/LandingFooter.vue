@@ -15,6 +15,8 @@ const page = usePage();
             <Link :href="links['how-it-works']" class="hover:text-foreground">{{ ui.how_it_works }}</Link>
             <Link :href="links.features" class="hover:text-foreground">{{ ui.features }}</Link>
             <Link :href="links.faq" class="hover:text-foreground">{{ ui.faq }}</Link>
+            <Link :href="links['connect-claude']" class="hover:text-foreground">{{ ui.connect }}</Link>
+            <Link :href="links.privacy" class="hover:text-foreground">{{ ui.privacy }}</Link>
         </nav>
         <!-- Plain links: switching language reloads the page, with its own meta tags and <html lang>. -->
         <nav class="flex gap-3 text-sm text-muted-foreground" :aria-label="ui.language">

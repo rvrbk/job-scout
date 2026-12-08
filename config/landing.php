@@ -18,5 +18,7 @@ return [
         'how-it-works' => ['priority' => '0.8', 'numbered' => true],
         'features' => ['priority' => '0.8', 'numbered' => false],
         'faq' => ['priority' => '0.7', 'numbered' => false],
+        'connect-claude' => ['priority' => '0.6', 'numbered' => false],
+        'privacy' => ['priority' => '0.3', 'numbered' => false],
     ],
 ];

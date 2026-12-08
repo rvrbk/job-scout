@@ -15,9 +15,14 @@ use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PolarWebhookController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\SeoController;
+use App\Http\Middleware\LoadAsFullPage;
 use App\Http\Middleware\SetLandingLocale;
 use App\Support\Landing;
 use Illuminate\Support\Facades\Route;
+use Laravel\Passport\Http\Controllers\AccessTokenController;
+use Laravel\Passport\Http\Controllers\ApproveAuthorizationController;
+use Laravel\Passport\Http\Controllers\AuthorizationController;
+use Laravel\Passport\Http\Controllers\DenyAuthorizationController;
 
 // The public site, once per language: English without a prefix, the others under /fr, /es and /pt.
 foreach (Landing::locales() as $locale) {
@@ -93,6 +98,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('claims/{documentClaim}', [DocumentClaimController::class, 'update'])->name('claims.update');
     Route::post('claims/{documentClaim}/regenerate', [DocumentClaimController::class, 'regenerate'])->middleware('subscribed')->name('claims.regenerate');
     Route::delete('claims/{documentClaim}', [DocumentClaimController::class, 'destroy'])->name('claims.destroy');
+});
+
+// OAuth, so an assistant can be connected by signing in instead of pasting a token.
+Route::post('oauth/token', [AccessTokenController::class, 'issueToken'])
+    ->withoutMiddleware('web')
+    ->middleware('throttle:60,1,oauth-token')
+    ->name('passport.token');
+
+Route::middleware(['auth', 'verified', LoadAsFullPage::class, 'password.confirm'])->group(function () {
+    Route::get('oauth/authorize', [AuthorizationController::class, 'authorize'])->name('passport.authorizations.authorize');
+    Route::post('oauth/authorize', [ApproveAuthorizationController::class, 'approve'])->name('passport.authorizations.approve');
+    Route::delete('oauth/authorize', [DenyAuthorizationController::class, 'deny'])->name('passport.authorizations.deny');
 });
 
 require __DIR__.'/settings.php';

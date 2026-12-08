@@ -6,7 +6,7 @@ import InputError from "@/components/InputError.vue";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { destroy, index, store } from "@/routes/api-tokens";
+import { destroy, disconnect, index, store } from "@/routes/api-tokens";
 
 defineOptions({
     layout: {
@@ -26,6 +26,7 @@ const props = defineProps<{
         last_used_at: string | null;
         created_at: string;
     }[];
+    apps: { id: string; name: string; connected_at: string | null }[];
     mcpUrl: string;
     newToken: string | null;
 }>();
@@ -114,8 +115,38 @@ const date = (value: string) => new Date(value).toLocaleDateString();
         <Heading
             variant="small"
             title="AI assistants"
-            description="Let your coding assistant add facts about your projects to your ledger. Everything it adds stays unconfirmed until you confirm it."
+            description="Let your assistant add facts about your work to your ledger. Everything it adds stays unconfirmed until you confirm it."
         />
+
+        <div class="space-y-2 text-sm">
+            <h2 class="font-medium">Claude: sign in, no token needed</h2>
+            <p class="text-muted-foreground">
+                In Claude, open Settings, then Connectors, add a custom
+                connector with
+                <span class="font-mono break-all">{{ mcpUrl }}</span> and sign
+                in.
+            </p>
+        </div>
+
+        <ul v-if="apps.length" class="space-y-3">
+            <li
+                v-for="app in apps"
+                :key="app.id"
+                class="flex items-center justify-between gap-2 rounded-lg border p-3 text-sm"
+            >
+                <div>
+                    <p class="font-medium">{{ app.name }}</p>
+                    <p v-if="app.connected_at" class="text-muted-foreground">
+                        Signed in {{ date(app.connected_at) }}
+                    </p>
+                </div>
+                <Form v-bind="disconnect.form(app.id)">
+                    <Button size="sm" variant="ghost" type="submit">
+                        Disconnect
+                    </Button>
+                </Form>
+            </li>
+        </ul>
 
         <Form
             v-bind="store.form()"

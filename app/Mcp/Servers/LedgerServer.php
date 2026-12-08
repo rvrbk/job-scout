@@ -17,7 +17,7 @@ Records facts about the user's work in their Job Scout facts ledger, which later
 
 A ledger is a list of entries (a project, a job, a certification...), each holding facts: single, concrete, verifiable statements.
 
-Workflow: call list_ledger first to find an existing entry for the project and avoid duplicates. Use add_ledger_entry only when none exists, then add_ledger_fact for each fact.
+Workflow: call list-ledger-tool first to find an existing entry for the project and avoid duplicates. Use add-ledger-entry-tool only when none exists, then add-ledger-fact-tool for each fact.
 
 Only record what is true and demonstrable from the codebase or from what the user told you. Never invent metrics, scale, team size or outcomes. Everything you add is unconfirmed until the user confirms it in Job Scout, so tell the user to review it there.
 TEXT)]

@@ -13,6 +13,15 @@
 - **Languages**: each CV or cover letter can be written in a language of the user's choice, including English, French, Spanish, Portuguese, Dutch and German. The app interface is in English.
 - **Truthfulness**: the writing sample only influences wording. It is never a source of facts, and a sentence no confirmed fact supports is flagged for the user instead of being exported.
 
+## AI assistants (MCP)
+
+Users can connect Claude and other assistants to their own ledger: the assistant can read it and add entries and facts, which stay unconfirmed until the user confirms them. It cannot change or delete anything.
+
+- MCP server (remote, Streamable HTTP; sign in with OAuth, or a token from settings): {!! url('/mcp/ledger') !!}
+- Tools: list-ledger-tool, add-ledger-entry-tool, add-ledger-fact-tool
+- Setup and troubleshooting: {!! \App\Support\Landing::url('connect-claude', 'en') !!}
+- Privacy policy: {!! \App\Support\Landing::url('privacy', 'en') !!}
+
 ## Frequently asked questions
 
 @foreach ($copy['faqs'] as $faq)

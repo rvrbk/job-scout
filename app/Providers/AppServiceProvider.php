@@ -7,10 +7,12 @@ use Anthropic\Client;
 use App\Services\Llm\AnthropicStructuredLlm;
 use App\Services\Llm\StructuredLlm;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterval;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Passport\Passport;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,6 +27,10 @@ class AppServiceProvider extends ServiceProvider
             effort: Effort::from(config('services.anthropic.effort')),
             tasks: config('services.anthropic.tasks', []),
         ));
+
+        // routes/web.php declares the few OAuth routes Job Scout uses.
+        Passport::ignoreRoutes();
+        Passport::$deviceCodeGrantEnabled = false;
     }
 
     /**
@@ -33,6 +39,18 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureOAuth();
+    }
+
+    /**
+     * How an assistant that signs in through the browser, such as claude.ai, is let into the ledger.
+     */
+    protected function configureOAuth(): void
+    {
+        Passport::authorizationView('auth.authorize');
+        // Short access tokens; the refresh token keeps an app that is in use connected.
+        Passport::tokensExpireIn(CarbonInterval::day());
+        Passport::refreshTokensExpireIn(CarbonInterval::days(90));
     }
 
     /**

@@ -8,6 +8,8 @@ export type Ui = Record<
     | 'features'
     | 'faq'
     | 'guide'
+    | 'connect'
+    | 'privacy'
     | 'questions'
     | 'closing'
     | 'credit_before'
@@ -15,6 +17,6 @@ export type Ui = Record<
     string
 >;
 
-export type Links = Record<'home' | 'cv-from-job-ad' | 'how-it-works' | 'features' | 'faq', string>;
+export type Links = Record<'home' | 'cv-from-job-ad' | 'how-it-works' | 'features' | 'faq' | 'connect-claude' | 'privacy', string>;
 
 export type Language = { code: string; label: string; href: string };

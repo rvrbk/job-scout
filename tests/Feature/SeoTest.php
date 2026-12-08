@@ -74,7 +74,7 @@ class SeoTest extends TestCase
         $sitemap = $this->get('/sitemap.xml')->assertOk();
         $llms = $this->get('/llms.txt')->assertOk();
 
-        foreach (['pages.cv-from-job-ad', 'pages.how-it-works', 'pages.features', 'pages.faq'] as $name) {
+        foreach (['pages.cv-from-job-ad', 'pages.how-it-works', 'pages.features', 'pages.faq', 'pages.connect-claude', 'pages.privacy'] as $name) {
             $sitemap->assertSee('<loc>'.route($name).'</loc>', false);
             $llms->assertSee(route($name), false);
         }

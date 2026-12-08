@@ -59,7 +59,7 @@ defineProps<{
                     <h2 class="text-lg font-bold">
                         <span v-if="page.numbered" class="mr-2 text-primary">{{ index + 1 }}.</span>{{ section.heading }}
                     </h2>
-                    <p class="text-muted-foreground">{{ section.body }}</p>
+                    <p class="break-words text-muted-foreground">{{ section.body }}</p>
                 </li>
             </component>
 

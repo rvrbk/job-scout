@@ -7,9 +7,11 @@ use App\Models\LedgerFact;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
+use Laravel\Mcp\Server\Attributes\Title;
 use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
+#[Title('List the ledger')]
 #[Description('List the ledger entries of the user, with their facts and ids. Call this before adding anything, to reuse an existing entry and avoid duplicates.')]
 #[IsReadOnly]
 class ListLedgerTool extends Tool

@@ -22,6 +22,11 @@ Website: https://job-scout.cv
 Job Scout drafts CVs and cover letters in which every claim traces back to a
 fact the user has confirmed. See https://job-scout.cv/llms.txt for details.
 
+# AI assistants (MCP)
+MCP server: https://job-scout.cv/mcp/ledger (sign in with OAuth or a token)
+Setup: https://job-scout.cv/connect-claude
+Privacy policy: https://job-scout.cv/privacy
+
 # Languages
 The public site is available in English (/), French (/fr), Spanish (/es) and Portuguese (/pt).
 See https://job-scout.cv/sitemap.xml for every URL and its hreflang alternates.

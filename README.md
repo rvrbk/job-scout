@@ -92,3 +92,7 @@ Everything you enter belongs to your account. Drafts are only exported when you 
 ## License
 
 Released under the [MIT License](LICENSE).
+
+## Connecting claude.ai (OAuth)
+
+The MCP server accepts a token from settings or an OAuth sign-in (Laravel Passport). Each server needs signing keys once: `php artisan passport:keys`. The web server user must be able to read `storage/oauth-private.key` and `storage/oauth-public.key`.

@@ -10,9 +10,13 @@ use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
+use Laravel\Mcp\Server\Attributes\Title;
 use Laravel\Mcp\Server\Tool;
+use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
-#[Description('Add an entry to the ledger, such as a project, job or certification. It is saved unconfirmed; the user confirms it in Job Scout. Add facts to it afterwards with add_ledger_fact.')]
+#[Title('Add a ledger entry')]
+#[Description('Add an entry to the ledger, such as a project, job or certification. It is saved unconfirmed; the user confirms it in Job Scout. Add facts to it afterwards with add-ledger-fact-tool.')]
+#[IsDestructive]
 class AddLedgerEntryTool extends Tool
 {
     public function handle(Request $request): Response

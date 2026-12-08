@@ -20,6 +20,7 @@ use Illuminate\Support\Carbon;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Laravel\Passport\Passport;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
@@ -56,6 +57,33 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+
+    /** Tokens have no foreign key to their user, so they are removed here when an account is deleted. */
+    protected static function booted(): void
+    {
+        static::deleting(function (User $user): void {
+            $user->tokens()->delete();
+            $user->removeAppAccess();
+        });
+    }
+
+    /**
+     * Take away what apps that signed in through OAuth hold for this user: one app, or all of them.
+     * Returns how many access tokens were removed.
+     */
+    public function removeAppAccess(?string $clientId = null): int
+    {
+        $mine = fn ($query) => $query
+            ->where('user_id', $this->getKey())
+            ->when($clientId !== null, fn ($query) => $query->where('client_id', $clientId));
+
+        $tokenIds = $mine(Passport::token()->newQuery())->pluck('id');
+        Passport::refreshToken()->newQuery()->whereIn('access_token_id', $tokenIds)->delete();
+        Passport::token()->newQuery()->whereKey($tokenIds)->delete();
+        $mine(Passport::authCode()->newQuery())->delete();
+
+        return $tokenIds->count();
+    }
 
     /**
      * @return HasMany<LedgerEntry, $this>
