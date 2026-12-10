@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Enums\DocumentLanguage;
 use App\Enums\DocumentStatus;
 use App\Enums\DocumentType;
+use App\Enums\PersonalTouch;
 use App\Models\GeneratedDocument;
 use App\Models\JobPosting;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -25,6 +26,7 @@ class GeneratedDocumentFactory extends Factory
             'job_posting_id' => JobPosting::factory(),
             'user_id' => fn (array $attributes) => JobPosting::query()->whereKey($attributes['job_posting_id'])->value('user_id'),
             'type' => DocumentType::Cv,
+            'personal_touch' => PersonalTouch::Light,
             'language' => DocumentLanguage::English,
             'status' => DocumentStatus::Generating,
             'gaps' => [],
@@ -44,5 +46,10 @@ class GeneratedDocumentFactory extends Factory
     public function coverLetter(): static
     {
         return $this->state(fn () => ['type' => DocumentType::CoverLetter]);
+    }
+
+    public function withPersonalTouch(PersonalTouch $touch): static
+    {
+        return $this->state(fn () => ['personal_touch' => $touch]);
     }
 }

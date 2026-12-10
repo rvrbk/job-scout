@@ -10,6 +10,7 @@ import { documents } from '@/routes/jobs';
 import type {
     DocumentSummary,
     Option,
+    PersonalTouchOption,
     StyleOption,
     ToneOption,
 } from '@/types';
@@ -24,6 +25,8 @@ defineProps<{
     defaultFont: string;
     preferredTone: string | null;
     documentLanguages: Option[];
+    personalTouches: PersonalTouchOption[];
+    defaultPersonalTouch: string;
     defaultLanguage: string;
 }>();
 
@@ -56,6 +59,8 @@ defineOptions({
             :preferred-tone="preferredTone"
             :document-languages="documentLanguages"
             :default-language="defaultLanguage"
+            :personal-touches="personalTouches"
+            :default-personal-touch="defaultPersonalTouch"
         />
         <ul v-if="generalDocuments.length" class="divide-y rounded-xl border">
             <li
@@ -72,8 +77,10 @@ defineOptions({
                             General {{ document.type_label }}
                         </p>
                         <p class="text-xs text-muted-foreground">
-                            {{ document.created_at }} · {{ document.style_label }} style ·
-                                    {{ document.tone_label }} tone · {{ document.language_label }}
+                            {{ document.created_at }} ·
+                            {{ document.style_label }} style ·
+                            {{ document.tone_label }} tone ·
+                            {{ document.language_label }}
                         </p>
                     </div>
                     <DocumentStatusBadge :status="document.status" />

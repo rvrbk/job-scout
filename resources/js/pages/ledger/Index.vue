@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head, Link, usePage, usePoll } from "@inertiajs/vue3";
+import { Form, Head, Link, usePage, usePoll } from '@inertiajs/vue3';
 import {
     Check,
     ExternalLink,
@@ -9,41 +9,48 @@ import {
     Sparkles,
     Trash2,
     Upload,
-} from "@lucide/vue";
-import { computed, nextTick, ref, watch } from "vue";
-import LedgerEntryController from "@/actions/App/Http/Controllers/LedgerEntryController";
-import LedgerImportController from "@/actions/App/Http/Controllers/LedgerImportController";
-import LedgerFactController from "@/actions/App/Http/Controllers/LedgerFactController";
-import Heading from "@/components/Heading.vue";
-import InputError from "@/components/InputError.vue";
-import LedgerGuide from "@/components/LedgerGuide.vue";
-import LedgerEntryDialog from "@/components/ledger/LedgerEntryDialog.vue";
-import LedgerFactForm from "@/components/ledger/LedgerFactForm.vue";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
-import { Spinner } from "@/components/ui/spinner";
-import { Textarea } from "@/components/ui/textarea";
-import { index } from "@/routes/ledger";
-import type { LedgerEntry, LedgerImport, Option } from "@/types";
+} from '@lucide/vue';
+import { computed, nextTick, ref, watch } from 'vue';
+import LedgerEntryController from '@/actions/App/Http/Controllers/LedgerEntryController';
+import LedgerImportController from '@/actions/App/Http/Controllers/LedgerImportController';
+import LedgerFactController from '@/actions/App/Http/Controllers/LedgerFactController';
+import Heading from '@/components/Heading.vue';
+import InputError from '@/components/InputError.vue';
+import LedgerGuide from '@/components/LedgerGuide.vue';
+import LedgerEntryDialog from '@/components/ledger/LedgerEntryDialog.vue';
+import LedgerFactForm from '@/components/ledger/LedgerFactForm.vue';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
+import { Spinner } from '@/components/ui/spinner';
+import { Textarea } from '@/components/ui/textarea';
+import { index } from '@/routes/ledger';
+import type {
+    LedgerEntry,
+    LedgerEntryDefaults,
+    LedgerGap,
+    LedgerImport,
+    LedgerType,
+} from '@/types';
 
 const props = defineProps<{
     entries: LedgerEntry[];
-    types: Option[];
+    types: LedgerType[];
+    gaps: LedgerGap[];
     import: LedgerImport;
 }>();
 
 defineOptions({
     layout: {
-        breadcrumbs: [{ title: "Facts ledger", href: index() }],
+        breadcrumbs: [{ title: 'Facts ledger', href: index() }],
     },
 });
 
 const { start, stop } = usePoll(
     3000,
-    { only: ["entries", "import"] },
+    { only: ['entries', 'import'] },
     { autoStart: false },
 );
 
@@ -54,7 +61,7 @@ watch(
 );
 
 // The textarea keeps its own value, so it is cleared here rather than by the form reset.
-const note = ref("");
+const note = ref('');
 
 const submitNote = (event: KeyboardEvent) =>
     (event.target as HTMLTextAreaElement).form?.requestSubmit();
@@ -67,21 +74,71 @@ const confirmDelete = (message: string) => window.confirm(message);
 const typeLabel = (value: string) =>
     props.types.find((type) => type.value === value)?.label ?? value;
 
-const search = ref("");
+const search = ref('');
+
+// Personal entries (interests, sabbaticals) live on their own tab, away from the work history.
+const tab = ref<'work' | 'personal'>('work');
+
+const personalTypes = computed(
+    () =>
+        new Set(
+            props.types
+                .filter((type) => type.personal)
+                .map((type) => type.value),
+        ),
+);
+
+const personalCount = computed(
+    () =>
+        props.entries.filter((entry) => personalTypes.value.has(entry.type))
+            .length,
+);
+
+const monthFormatter = new Intl.DateTimeFormat('en', {
+    month: 'short',
+    year: 'numeric',
+});
+
+const monthLabel = (month: string) =>
+    monthFormatter.format(new Date(`${month}-01T00:00:00`));
+
+const durationLabel = (months: number) => {
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+
+    return [
+        years ? `${years} ${years === 1 ? 'year' : 'years'}` : null,
+        rest ? `${rest} ${rest === 1 ? 'month' : 'months'}` : null,
+    ]
+        .filter(Boolean)
+        .join(' ');
+};
+
+const sabbaticalFor = (gap: LedgerGap): LedgerEntryDefaults => ({
+    type: 'sabbatical',
+    title: 'Sabbatical',
+    started_on: gap.from,
+    ended_on: gap.to,
+});
 const highlightedFactId = ref<number | null>(null);
 
 // Entries that match the search, each with the facts to show: all of them when the entry itself matches, else just the matching ones.
 const visibleEntries = computed(() => {
     const term = search.value.trim().toLowerCase();
 
-    if (term === "") {
-        return props.entries;
+    const onTab = props.entries.filter(
+        (entry) =>
+            personalTypes.value.has(entry.type) === (tab.value === 'personal'),
+    );
+
+    if (term === '') {
+        return onTab;
     }
 
     const has = (text: string | null | undefined) =>
-        (text ?? "").toLowerCase().includes(term);
+        (text ?? '').toLowerCase().includes(term);
 
-    return props.entries.flatMap((entry) => {
+    return onTab.flatMap((entry) => {
         const entryMatches =
             [
                 entry.title,
@@ -104,23 +161,23 @@ watch(
     () => page.url,
     async (url) => {
         const id = Number(
-            new URL(url, window.location.origin).searchParams.get("fact"),
+            new URL(url, window.location.origin).searchParams.get('fact'),
         );
 
         if (!id) {
             return;
         }
 
-        search.value = "";
+        search.value = '';
         highlightedFactId.value = id;
-        window.history.replaceState(window.history.state, "", index().url);
+        window.history.replaceState(window.history.state, '', index().url);
         await nextTick();
         document
             .getElementById(`fact-${id}`)
-            ?.scrollIntoView({ behavior: "smooth", block: "center" });
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         window.setTimeout(() => (highlightedFactId.value = null), 3000);
     },
-    { immediate: true, flush: "post" },
+    { immediate: true, flush: 'post' },
 );
 
 const totalFactCount = computed(
@@ -191,9 +248,9 @@ const confirmedFactCount = computed(
                         <Sparkles />
                         {{
                             props.import.running &&
-                            props.import.source === "note"
-                                ? "Sorting your note…"
-                                : "Add to ledger"
+                            props.import.source === 'note'
+                                ? 'Sorting your note…'
+                                : 'Add to ledger'
                         }}
                     </Button>
                     <span class="text-xs text-muted-foreground"
@@ -231,9 +288,9 @@ const confirmedFactCount = computed(
                 >
                     <Upload />
                     {{
-                        props.import.running && props.import.source === "cv"
-                            ? "Reading your CV…"
-                            : "Import CV"
+                        props.import.running && props.import.source === 'cv'
+                            ? 'Reading your CV…'
+                            : 'Import CV'
                     }}
                 </Button>
                 <p class="w-full text-xs text-muted-foreground">
@@ -250,9 +307,9 @@ const confirmedFactCount = computed(
             >
                 <Spinner />
                 {{
-                    props.import.source === "note"
-                        ? "Sorting your note into entries and facts. This page updates by itself."
-                        : "Reading your CV. This can take a minute and the page updates by itself."
+                    props.import.source === 'note'
+                        ? 'Sorting your note into entries and facts. This page updates by itself.'
+                        : 'Reading your CV. This can take a minute and the page updates by itself.'
                 }}
             </p>
             <p
@@ -274,11 +331,123 @@ const confirmedFactCount = computed(
             </p>
             <p v-else-if="props.import.result" class="text-sm">
                 Added {{ props.import.result.entries }}
-                {{ props.import.result.entries === 1 ? "entry" : "entries" }}
+                {{ props.import.result.entries === 1 ? 'entry' : 'entries' }}
                 and {{ props.import.result.facts }}
-                {{ props.import.result.facts === 1 ? "fact" : "facts" }}, all
+                {{ props.import.result.facts === 1 ? 'fact' : 'facts' }}, all
                 waiting for your confirmation.
             </p>
+        </section>
+
+        <section
+            v-if="gaps.length && tab === 'work'"
+            class="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/5 p-4"
+        >
+            <h3 class="text-sm font-medium">
+                {{
+                    gaps.length === 1
+                        ? 'A gap in your timeline'
+                        : 'Gaps in your timeline'
+                }}
+            </h3>
+            <p class="text-xs text-muted-foreground">
+                A silent gap makes readers guess. Saying what you did in it,
+                such as travelling, caring, studying or building something,
+                usually reads better than leaving it out.
+            </p>
+            <ul class="space-y-2">
+                <li
+                    v-for="gap in gaps"
+                    :key="gap.from"
+                    class="flex flex-wrap items-center justify-between gap-2 text-sm"
+                >
+                    <span>
+                        {{ monthLabel(gap.from) }} to {{ monthLabel(gap.to) }}
+                        <span class="text-muted-foreground"
+                            >({{ durationLabel(gap.months) }})</span
+                        >
+                    </span>
+                    <LedgerEntryDialog
+                        :types="types"
+                        :defaults="sabbaticalFor(gap)"
+                    >
+                        <Button size="sm" variant="outline"
+                            ><Plus /> Add a sabbatical</Button
+                        >
+                    </LedgerEntryDialog>
+                </li>
+            </ul>
+        </section>
+
+        <div class="flex gap-1 border-b" role="tablist">
+            <button
+                v-for="option in [
+                    { value: 'work', label: 'Work & education' },
+                    { value: 'personal', label: `Personal (${personalCount})` },
+                ] as const"
+                :key="option.value"
+                type="button"
+                role="tab"
+                :aria-selected="tab === option.value"
+                class="-mb-px border-b-2 px-3 py-2 text-sm"
+                :class="
+                    tab === option.value
+                        ? 'border-primary font-medium'
+                        : 'border-transparent text-muted-foreground hover:text-foreground'
+                "
+                @click="tab = option.value"
+            >
+                {{ option.label }}
+            </button>
+        </div>
+
+        <section
+            v-if="tab === 'personal'"
+            class="space-y-3 rounded-xl border p-4"
+        >
+            <p class="text-xs text-muted-foreground">
+                The person behind the CV. Confirmed interests and sabbaticals
+                can add an "about me" line and explain a career break, if you
+                choose a personal touch when drafting a document. They are never
+                used to match jobs.
+            </p>
+            <div class="grid gap-3 sm:grid-cols-2">
+                <div class="space-y-2 rounded-lg bg-muted/40 p-3">
+                    <p class="text-sm font-medium">
+                        What do you do outside work?
+                    </p>
+                    <p class="text-xs text-muted-foreground">
+                        A hobby, a club, volunteering. One entry per interest,
+                        with a plain fact or two, like "Crochets and runs a
+                        small pattern blog".
+                    </p>
+                    <LedgerEntryDialog
+                        :types="types"
+                        :defaults="{ type: 'interest' }"
+                    >
+                        <Button size="sm" variant="outline"
+                            ><Plus /> Add an interest</Button
+                        >
+                    </LedgerEntryDialog>
+                </div>
+                <div class="space-y-2 rounded-lg bg-muted/40 p-3">
+                    <p class="text-sm font-medium">
+                        What did you do during a break?
+                    </p>
+                    <p class="text-xs text-muted-foreground">
+                        Time away from work: travel, caring, a course, a project
+                        of your own. Add the dates, then facts about where you
+                        went and what you learned.
+                    </p>
+                    <LedgerEntryDialog
+                        :types="types"
+                        :defaults="{ type: 'sabbatical', title: 'Sabbatical' }"
+                    >
+                        <Button size="sm" variant="outline"
+                            ><Plus /> Add a sabbatical</Button
+                        >
+                    </LedgerEntryDialog>
+                </div>
+            </div>
         </section>
 
         <LedgerGuide
@@ -289,7 +458,7 @@ const confirmedFactCount = computed(
 
         <p class="text-sm text-muted-foreground">
             {{ confirmedFactCount }} confirmed
-            {{ confirmedFactCount === 1 ? "fact" : "facts" }} available for
+            {{ confirmedFactCount === 1 ? 'fact' : 'facts' }} available for
             generation.
         </p>
 
@@ -316,7 +485,11 @@ const confirmedFactCount = computed(
             v-if="entries.length > 0 && visibleEntries.length === 0"
             class="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground"
         >
-            Nothing in your ledger matches "{{ search }}".
+            {{
+                search.trim() === ''
+                    ? 'Nothing here yet.'
+                    : `Nothing in your ledger matches "${search}".`
+            }}
         </p>
 
         <article
@@ -342,7 +515,7 @@ const confirmedFactCount = computed(
                         {{
                             [entry.organization, entry.location, entry.period]
                                 .filter(Boolean)
-                                .join(" · ")
+                                .join(' · ')
                         }}
                     </p>
                     <div

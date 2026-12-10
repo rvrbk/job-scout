@@ -54,7 +54,7 @@ class JobSearcher
             'min_score' => 60,
         ]);
 
-        $snapshot = LedgerSnapshot::forUser($user);
+        $snapshot = LedgerSnapshot::forUser($user, includePersonal: false);
 
         if (! $snapshot->hasFacts()) {
             throw new RuntimeException(__('Your ledger has no confirmed facts yet.'));

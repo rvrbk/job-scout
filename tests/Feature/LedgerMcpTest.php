@@ -116,4 +116,29 @@ class LedgerMcpTest extends TestCase
 
         $this->assertSame(0, $user->tokens()->count());
     }
+
+    public function test_personal_entries_can_be_added_and_are_flagged_when_listed()
+    {
+        $user = User::factory()->create();
+
+        LedgerServer::actingAs($user)->tool(AddLedgerEntryTool::class, ['type' => 'interest', 'title' => 'Crochet'])->assertOk();
+        LedgerServer::actingAs($user)->tool(AddLedgerEntryTool::class, ['type' => 'sabbatical', 'title' => 'Year abroad', 'started_on' => '2022-01', 'ended_on' => '2022-12'])->assertOk();
+
+        $this->assertSame(['interest', 'sabbatical'], $user->ledgerEntries()->orderBy('id')->get()->map(fn (LedgerEntry $entry) => $entry->type->value)->all());
+
+        LedgerServer::actingAs($user)->tool(ListLedgerTool::class)
+            ->assertOk()
+            ->assertSee(['"personal":true', 'Year abroad']);
+    }
+
+    public function test_listing_the_ledger_reports_gaps_in_the_timeline()
+    {
+        $user = User::factory()->create();
+        LedgerEntry::factory()->for($user)->create(['started_on' => '2010-01-01', 'ended_on' => '2012-01-01']);
+        LedgerEntry::factory()->for($user)->create(['started_on' => '2014-01-01', 'ended_on' => '2016-01-01']);
+
+        LedgerServer::actingAs($user)->tool(ListLedgerTool::class)
+            ->assertOk()
+            ->assertSee(['"gaps"', '2012-02', '2013-12']);
+    }
 }

@@ -31,6 +31,8 @@ class DocumentClaim extends Model
 
     public const string SECTION_SUMMARY = 'summary';
 
+    public const string SECTION_ABOUT = 'about';
+
     public const string SECTION_EXPERIENCE = 'experience';
 
     public const string SECTION_SKILLS = 'skills';

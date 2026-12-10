@@ -100,23 +100,23 @@ enum DocumentLanguage: string
     /**
      * A heading or label of the document, in this language.
      *
-     * @param  'summary'|'experience'|'skills'|'education'|'source'  $key
+     * @param  'about'|'summary'|'experience'|'skills'|'education'|'source'  $key
      */
     public function term(string $key): string
     {
         $terms = match ($this) {
-            self::English => ['summary' => 'Summary', 'experience' => 'Experience', 'skills' => 'Skills', 'education' => 'Education & certifications', 'source' => 'source'],
-            self::Dutch => ['summary' => 'Samenvatting', 'experience' => 'Werkervaring', 'skills' => 'Vaardigheden', 'education' => 'Opleiding & certificaten', 'source' => 'bron'],
-            self::German => ['summary' => 'Zusammenfassung', 'experience' => 'Berufserfahrung', 'skills' => 'Kenntnisse', 'education' => 'Ausbildung & Zertifikate', 'source' => 'Quelle'],
-            self::French => ['summary' => 'Résumé', 'experience' => 'Expérience', 'skills' => 'Compétences', 'education' => 'Formation & certifications', 'source' => 'source'],
-            self::Spanish => ['summary' => 'Resumen', 'experience' => 'Experiencia', 'skills' => 'Habilidades', 'education' => 'Formación y certificaciones', 'source' => 'fuente'],
-            self::Italian => ['summary' => 'Profilo', 'experience' => 'Esperienza', 'skills' => 'Competenze', 'education' => 'Formazione e certificazioni', 'source' => 'fonte'],
-            self::Portuguese => ['summary' => 'Resumo', 'experience' => 'Experiência', 'skills' => 'Competências', 'education' => 'Formação e certificações', 'source' => 'fonte'],
-            self::Polish => ['summary' => 'Podsumowanie', 'experience' => 'Doświadczenie', 'skills' => 'Umiejętności', 'education' => 'Wykształcenie i certyfikaty', 'source' => 'źródło'],
-            self::Swedish => ['summary' => 'Sammanfattning', 'experience' => 'Erfarenhet', 'skills' => 'Kompetenser', 'education' => 'Utbildning & certifikat', 'source' => 'källa'],
-            self::Danish => ['summary' => 'Resumé', 'experience' => 'Erfaring', 'skills' => 'Kompetencer', 'education' => 'Uddannelse & certificeringer', 'source' => 'kilde'],
-            self::Norwegian => ['summary' => 'Sammendrag', 'experience' => 'Erfaring', 'skills' => 'Kompetanse', 'education' => 'Utdanning og sertifiseringer', 'source' => 'kilde'],
-            self::Finnish => ['summary' => 'Yhteenveto', 'experience' => 'Työkokemus', 'skills' => 'Osaaminen', 'education' => 'Koulutus ja sertifikaatit', 'source' => 'lähde'],
+            self::English => ['about' => 'About me', 'summary' => 'Summary', 'experience' => 'Experience', 'skills' => 'Skills', 'education' => 'Education & certifications', 'source' => 'source'],
+            self::Dutch => ['about' => 'Over mij', 'summary' => 'Samenvatting', 'experience' => 'Werkervaring', 'skills' => 'Vaardigheden', 'education' => 'Opleiding & certificaten', 'source' => 'bron'],
+            self::German => ['about' => 'Über mich', 'summary' => 'Zusammenfassung', 'experience' => 'Berufserfahrung', 'skills' => 'Kenntnisse', 'education' => 'Ausbildung & Zertifikate', 'source' => 'Quelle'],
+            self::French => ['about' => 'À propos de moi', 'summary' => 'Résumé', 'experience' => 'Expérience', 'skills' => 'Compétences', 'education' => 'Formation & certifications', 'source' => 'source'],
+            self::Spanish => ['about' => 'Sobre mí', 'summary' => 'Resumen', 'experience' => 'Experiencia', 'skills' => 'Habilidades', 'education' => 'Formación y certificaciones', 'source' => 'fuente'],
+            self::Italian => ['about' => 'Chi sono', 'summary' => 'Profilo', 'experience' => 'Esperienza', 'skills' => 'Competenze', 'education' => 'Formazione e certificazioni', 'source' => 'fonte'],
+            self::Portuguese => ['about' => 'Sobre mim', 'summary' => 'Resumo', 'experience' => 'Experiência', 'skills' => 'Competências', 'education' => 'Formação e certificações', 'source' => 'fonte'],
+            self::Polish => ['about' => 'O mnie', 'summary' => 'Podsumowanie', 'experience' => 'Doświadczenie', 'skills' => 'Umiejętności', 'education' => 'Wykształcenie i certyfikaty', 'source' => 'źródło'],
+            self::Swedish => ['about' => 'Om mig', 'summary' => 'Sammanfattning', 'experience' => 'Erfarenhet', 'skills' => 'Kompetenser', 'education' => 'Utbildning & certifikat', 'source' => 'källa'],
+            self::Danish => ['about' => 'Om mig', 'summary' => 'Resumé', 'experience' => 'Erfaring', 'skills' => 'Kompetencer', 'education' => 'Uddannelse & certificeringer', 'source' => 'kilde'],
+            self::Norwegian => ['about' => 'Om meg', 'summary' => 'Sammendrag', 'experience' => 'Erfaring', 'skills' => 'Kompetanse', 'education' => 'Utdanning og sertifiseringer', 'source' => 'kilde'],
+            self::Finnish => ['about' => 'Minusta', 'summary' => 'Yhteenveto', 'experience' => 'Työkokemus', 'skills' => 'Osaaminen', 'education' => 'Koulutus ja sertifikaatit', 'source' => 'lähde'],
         };
 
         return $terms[$key];

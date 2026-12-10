@@ -5,7 +5,12 @@ import LookPicker from '@/components/documents/LookPicker.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import type { Option, StyleOption, ToneOption } from '@/types';
+import type {
+    Option,
+    PersonalTouchOption,
+    StyleOption,
+    ToneOption,
+} from '@/types';
 
 const props = defineProps<{
     // The Wayfinder form for the route that creates the document.
@@ -18,18 +23,22 @@ const props = defineProps<{
     documentFonts: StyleOption[];
     documentTones: ToneOption[];
     documentLanguages: Option[];
+    personalTouches: PersonalTouchOption[];
     // The look this user gets: what they last chose, else one assigned to them.
     defaultStyle: string;
     defaultFont: string;
     preferredTone: string | null;
     // What they last chose, else the language of the country they are from.
     defaultLanguage: string;
+    // What they last chose, else light.
+    defaultPersonalTouch: string;
 }>();
 
 const style = ref(props.defaultStyle);
 const font = ref(props.defaultFont);
 const choosingLook = ref(false);
 const language = ref(props.defaultLanguage);
+const personalTouch = ref(props.defaultPersonalTouch);
 const tone = ref(
     props.preferredTone ?? props.documentTones[0]?.value ?? 'professional',
 );
@@ -98,6 +107,31 @@ const tone = ref(
                 </option>
             </select>
         </div>
+        <div class="grid gap-1">
+            <Label for="personal_touch">Personal touch</Label>
+            <select
+                id="personal_touch"
+                name="personal_touch"
+                v-model="personalTouch"
+                class="h-9 w-fit rounded-md border border-input bg-transparent px-3 text-sm shadow-xs dark:bg-input/30"
+            >
+                <option
+                    v-for="option in personalTouches"
+                    :key="option.value"
+                    :value="option.value"
+                >
+                    {{ option.label }}
+                </option>
+            </select>
+            <p class="text-xs text-muted-foreground">
+                {{
+                    personalTouches.find((o) => o.value === personalTouch)
+                        ?.description
+                }}
+                Uses only the interests and sabbaticals you confirmed in your
+                ledger.
+            </p>
+        </div>
         <div class="flex flex-wrap gap-2">
             <Button
                 v-for="documentType in documentTypes"
@@ -110,6 +144,15 @@ const tone = ref(
                 Draft {{ documentType.label }}
             </Button>
         </div>
-        <InputError :message="errors.type || errors.font || errors.style || errors.tone || errors.language" />
+        <InputError
+            :message="
+                errors.type ||
+                errors.font ||
+                errors.style ||
+                errors.tone ||
+                errors.personal_touch ||
+                errors.language
+            "
+        />
     </Form>
 </template>

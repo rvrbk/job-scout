@@ -15,7 +15,7 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Title('Add a ledger entry')]
-#[Description('Add an entry to the ledger, such as a project, job or certification. It is saved unconfirmed; the user confirms it in Job Scout. Add facts to it afterwards with add-ledger-fact-tool.')]
+#[Description('Add an entry to the ledger, such as a project, job, certification, interest (a hobby or community work) or sabbatical (a career break, with its dates). It is saved unconfirmed; the user confirms it in Job Scout. Add facts to it afterwards with add-ledger-fact-tool.')]
 #[IsDestructive]
 class AddLedgerEntryTool extends Tool
 {
@@ -47,13 +47,13 @@ class AddLedgerEntryTool extends Tool
         return [
             'type' => $schema->string()
                 ->enum(array_column(LedgerEntryType::cases(), 'value'))
-                ->description('Use "project" for the project being worked on.')
+                ->description('Use "project" for the project being worked on. Use "interest" and "sabbatical" only for what the user told you about their life outside work.')
                 ->required(),
             'title' => $schema->string()->description('Name of the project, role or certification.')->required(),
             'organization' => $schema->string()->description('Company, client or institution, if any.'),
             'location' => $schema->string(),
             'started_on' => $schema->string()->description('Start month as YYYY-MM.'),
-            'ended_on' => $schema->string()->description('End month as YYYY-MM. Omit if ongoing.'),
+            'ended_on' => $schema->string()->description('End month as YYYY-MM. Omit if ongoing. A sabbatical needs both months.'),
             'skills' => $schema->array()->items($schema->string())->description('Technologies and skills actually used.'),
             'evidence_url' => $schema->string()->description('Public URL proving it, such as the repository or live site.'),
         ];

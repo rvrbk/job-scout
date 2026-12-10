@@ -8,6 +8,7 @@ use App\Jobs\ImportLedger;
 use App\Jobs\RunFirstSearch;
 use App\Models\LedgerEntry;
 use App\Models\LedgerFact;
+use App\Services\Cv\CareerGapFinder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -20,7 +21,7 @@ class LedgerEntryController extends Controller
     /**
      * Show the facts ledger.
      */
-    public function index(Request $request): Response
+    public function index(Request $request, CareerGapFinder $gapFinder): Response
     {
         $entries = $request->user()->ledgerEntries()
             ->with(['facts' => fn ($query) => $query->orderBy('id')])
@@ -49,6 +50,7 @@ class LedgerEntryController extends Controller
                     'confirmed' => $fact->confirmed_at !== null,
                 ]),
             ]),
+            'gaps' => $gapFinder->find($entries),
             'import' => [
                 'running' => Cache::has(ImportLedger::runningKey($request->user())),
                 'source' => Cache::get(ImportLedger::runningKey($request->user())),
@@ -57,6 +59,7 @@ class LedgerEntryController extends Controller
             'types' => collect(LedgerEntryType::cases())->map(fn (LedgerEntryType $type) => [
                 'value' => $type->value,
                 'label' => $type->label(),
+                'personal' => $type->isPersonal(),
             ]),
         ]);
     }

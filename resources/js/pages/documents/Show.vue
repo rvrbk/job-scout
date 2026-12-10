@@ -10,12 +10,12 @@ import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { documents as jobsDocuments, index as jobsIndex, show as showJob } from '@/routes/jobs';
-import type {
-    DocumentClaim,
-    GeneratedDocument,
-    StyleOption,
-} from '@/types';
+import {
+    documents as jobsDocuments,
+    index as jobsIndex,
+    show as showJob,
+} from '@/routes/jobs';
+import type { DocumentClaim, GeneratedDocument, StyleOption } from '@/types';
 
 const props = defineProps<{
     document: GeneratedDocument;
@@ -63,6 +63,7 @@ const groupClaims = (claims: DocumentClaim[]) =>
     );
 
 const summary = computed(() => bySection('summary'));
+const about = computed(() => bySection('about'));
 const experience = computed(() => groupClaims(bySection('experience')));
 const skills = computed(() => bySection('skills'));
 const paragraphs = computed(() => groupClaims(bySection('letter')));
@@ -95,7 +96,8 @@ const locked = computed(() => props.document.is_processing);
                 <p class="text-sm text-muted-foreground">
                     PDF: {{ document.font_label }} font,
                     {{ document.style_label }} colours · Tone:
-                    {{ document.tone_label }} · Language:
+                    {{ document.tone_label }} · Personal touch:
+                    {{ document.personal_touch_label }} · Language:
                     {{ document.language_label }}
                     <button
                         v-if="!choosingLook"
@@ -270,6 +272,16 @@ const locked = computed(() => props.document.is_processing);
                     <Heading variant="small" title="Summary" />
                     <ClaimRow
                         v-for="claim in summary"
+                        :key="claim.id"
+                        :claim="claim"
+                        :locked="locked"
+                    />
+                </section>
+
+                <section v-if="about.length" class="space-y-2">
+                    <Heading variant="small" title="About me" />
+                    <ClaimRow
+                        v-for="claim in about"
                         :key="claim.id"
                         :claim="claim"
                         :locked="locked"

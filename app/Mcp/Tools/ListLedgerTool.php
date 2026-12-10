@@ -4,6 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Models\LedgerEntry;
 use App\Models\LedgerFact;
+use App\Services\Cv\CareerGapFinder;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
@@ -12,16 +13,18 @@ use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Title('List the ledger')]
-#[Description('List the ledger entries of the user, with their facts and ids. Call this before adding anything, to reuse an existing entry and avoid duplicates.')]
+#[Description('List the ledger entries of the user, with their facts and ids, plus any gaps in their timeline that no job, sabbatical or study explains. Call this before adding anything, to reuse an existing entry and avoid duplicates.')]
 #[IsReadOnly]
 class ListLedgerTool extends Tool
 {
-    public function handle(Request $request): Response
+    public function handle(Request $request, CareerGapFinder $gapFinder): Response
     {
-        $entries = $request->user()->ledgerEntries()
+        $all = $request->user()->ledgerEntries()
             ->with(['facts' => fn ($query) => $query->orderBy('id')])
             ->orderByDesc('id')
-            ->get()
+            ->get();
+
+        $entries = $all
             ->map(fn (LedgerEntry $entry) => [
                 'id' => $entry->id,
                 'type' => $entry->type->value,
@@ -29,6 +32,7 @@ class ListLedgerTool extends Tool
                 'organization' => $entry->organization,
                 'period' => $entry->period(),
                 'skills' => $entry->skills ?? [],
+                'personal' => $entry->type->isPersonal(),
                 'confirmed' => $entry->confirmed_at !== null,
                 'facts' => $entry->facts->map(fn (LedgerFact $fact) => [
                     'id' => $fact->id,
@@ -38,6 +42,6 @@ class ListLedgerTool extends Tool
             ])
             ->all();
 
-        return Response::json(['entries' => $entries]);
+        return Response::json(['entries' => $entries, 'gaps' => $gapFinder->find($all)]);
     }
 }

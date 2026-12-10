@@ -4,6 +4,7 @@ namespace App\Services\Cv;
 
 use App\Enums\ClaimKind;
 use App\Enums\ClaimStatus;
+use App\Enums\LedgerEntryType;
 use App\Models\DocumentClaim;
 use App\Models\GeneratedDocument;
 use App\Models\LedgerFact;
@@ -24,6 +25,8 @@ class ClaimVerifier
         - kind "claim": supported only if everything it asserts about the candidate is stated in, or directly implied by, the cited facts. Paraphrasing and summarising are fine. It is unsupported if it adds specifics (technologies, numbers, durations, team size, outcomes), inflates scope or seniority, or turns a single instance into a general pattern.
         - kind "framing": supported only if it asserts nothing about the candidate's experience, skills, achievements or traits. Statements about the job or the company are fine.
 
+        - Facts about interests, hobbies and career breaks support only what they say. "Crochets" does not support "passionate about textile design", and a hobby is never evidence of a professional skill.
+
         The sentences may be written in a different language than the facts. Judge by meaning, and treat a faithful translation as supported. Write your reasons in English.
 
         Give a one-sentence reason for each verdict that names the unsupported part when there is one. Return a result for every claim_id.
@@ -33,7 +36,7 @@ class ClaimVerifier
 
     public function verify(GeneratedDocument $document): void
     {
-        $snapshot = LedgerSnapshot::forUser($document->user);
+        $snapshot = LedgerSnapshot::forDocument($document);
 
         $pending = $document->claims()
             ->where('status', ClaimStatus::Pending)
@@ -89,6 +92,16 @@ class ClaimVerifier
 
             if ($facts->contains(fn (LedgerFact $fact) => $fact->ledger_entry_id !== $claim->ledger_entry_id)) {
                 $this->mark($claim, ClaimStatus::Unsupported, __('Cites facts from a different entry than the one it is listed under.'));
+
+                return false;
+            }
+        }
+
+        if ($claim->section === DocumentClaim::SECTION_ABOUT) {
+            $personalEntryIds = $snapshot->entriesOfType(...array_column(LedgerEntryType::personal(), 'value'))->pluck('id');
+
+            if ($facts->contains(fn (LedgerFact $fact) => ! $personalEntryIds->contains($fact->ledger_entry_id))) {
+                $this->mark($claim, ClaimStatus::Unsupported, __('The about section may only cite your interests and sabbaticals, not your work history.'));
 
                 return false;
             }

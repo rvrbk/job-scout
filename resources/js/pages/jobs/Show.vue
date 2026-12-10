@@ -13,6 +13,7 @@ import type {
     DocumentSummary,
     JobPosting,
     Option,
+    PersonalTouchOption,
     StyleOption,
     ToneOption,
 } from '@/types';
@@ -28,6 +29,8 @@ defineProps<{
     defaultFont: string;
     preferredTone: string | null;
     documentLanguages: Option[];
+    personalTouches: PersonalTouchOption[];
+    defaultPersonalTouch: string;
     defaultLanguage: string;
 }>();
 
@@ -116,6 +119,8 @@ const confirmDeleteDocument = () =>
                     :preferred-tone="preferredTone"
                     :document-languages="documentLanguages"
                     :default-language="defaultLanguage"
+                    :personal-touches="personalTouches"
+                    :default-personal-touch="defaultPersonalTouch"
                 />
             </div>
 
@@ -142,14 +147,18 @@ const confirmDeleteDocument = () =>
                                     {{ document.type_label }}
                                 </p>
                                 <p class="text-xs text-muted-foreground">
-                                    {{ document.created_at }} · {{ document.style_label }} style ·
-                                    {{ document.tone_label }} tone · {{ document.language_label }}
+                                    {{ document.created_at }} ·
+                                    {{ document.style_label }} style ·
+                                    {{ document.tone_label }} tone ·
+                                    {{ document.language_label }}
                                 </p>
                             </div>
                             <DocumentStatusBadge :status="document.status" />
                         </Link>
                         <Link
-                            :href="GeneratedDocumentController.destroy(document.id)"
+                            :href="
+                                GeneratedDocumentController.destroy(document.id)
+                            "
                             as="button"
                             class="p-3 text-muted-foreground hover:text-destructive"
                             title="Delete draft"

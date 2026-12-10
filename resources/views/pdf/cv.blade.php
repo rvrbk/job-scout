@@ -12,6 +12,11 @@
         <p class="summary">{{ $summary }}</p>
     @endif
 
+    @if ($about)
+        <h2>{{ $language->term('about') }}</h2>
+        <p class="summary">{{ $about }}</p>
+    @endif
+
     @if (count($experience))
         <h2>{{ $language->term('experience') }}</h2>
         @foreach ($experience as $entry)

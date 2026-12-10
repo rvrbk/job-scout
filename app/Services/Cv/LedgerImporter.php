@@ -25,12 +25,13 @@ class LedgerImporter
         - Give a job's responsibilities and results as facts of that job. A summary paragraph or skills list becomes facts on a skill or achievement entry, or skills on the entry they belong to.
         - Dates are YYYY-MM. When only a year is given, use January of that year to start and December to end. Leave ended_on empty for a role that is current, and leave a date empty when the CV gives none.
         - Skip entries already in the existing ledger (same role at the same organization, same degree...), and skip facts an existing entry already states. You may still return an existing entry with only its new facts, using the same title and organization.
+        - Personal material is allowed when the text states it. Hobbies, volunteering and other interests outside work become an interest entry; a travel year, career break, caring period or similar stretch away from work becomes a sabbatical entry with its dates and what the candidate did in it. Never infer a hobby or a break the text does not state.
         - Contact details, photos and references are not ledger material.
         PROMPT;
 
     private const string NOTE_PROMPT = <<<'PROMPT'
 
-        This time the text is not a CV but a short free-form note the candidate typed about themselves, such as a new job, something they built, a skill or a result. Apply the same rules to it: take only what the note states. A note about something that fits an existing entry (same role at the same organization...) adds facts to that entry, using its exact title and organization. A note that mentions no job, project or degree at all becomes facts on a skill or achievement entry.
+        This time the text is not a CV but a short free-form note the candidate typed about themselves, such as a new job, something they built, a skill or a result. Apply the same rules to it: take only what the note states. A note about something that fits an existing entry (same role at the same organization...) adds facts to that entry, using its exact title and organization. A note about a hobby or a career break becomes an interest or sabbatical entry. A note that mentions no job, project, degree, hobby or break at all becomes facts on a skill or achievement entry.
         PROMPT;
 
     public function __construct(private StructuredLlm $llm) {}

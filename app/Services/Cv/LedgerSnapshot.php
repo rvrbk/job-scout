@@ -3,6 +3,7 @@
 namespace App\Services\Cv;
 
 use App\Enums\LedgerEntryType;
+use App\Models\GeneratedDocument;
 use App\Models\LedgerEntry;
 use App\Models\LedgerFact;
 use App\Models\User;
@@ -41,15 +42,27 @@ final class LedgerSnapshot
         }
     }
 
-    public static function forUser(User $user): self
+    /**
+     * @param  bool  $includePersonal  whether interest and sabbatical entries are part of the snapshot
+     */
+    public static function forUser(User $user, bool $includePersonal = true): self
     {
         $entries = $user->ledgerEntries()
             ->confirmed()
+            ->when(! $includePersonal, fn ($query) => $query->whereNotIn('type', array_column(LedgerEntryType::personal(), 'value')))
             ->with(['facts' => fn ($query) => $query->confirmed()->orderBy('id')])
             ->orderByDesc('started_on')
             ->get();
 
         return new self($entries);
+    }
+
+    /**
+     * The snapshot a document may draw from, which depends on how personal it is allowed to be.
+     */
+    public static function forDocument(GeneratedDocument $document): self
+    {
+        return self::forUser($document->user, $document->personal_touch->includesPersonalEntries());
     }
 
     public function hasFacts(): bool

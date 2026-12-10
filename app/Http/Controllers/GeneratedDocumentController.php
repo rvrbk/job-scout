@@ -8,6 +8,7 @@ use App\Enums\DocumentStatus;
 use App\Enums\DocumentStyle;
 use App\Enums\DocumentTone;
 use App\Enums\DocumentType;
+use App\Enums\PersonalTouch;
 use App\Jobs\GenerateDocument;
 use App\Models\DocumentClaim;
 use App\Models\GeneratedDocument;
@@ -50,6 +51,7 @@ class GeneratedDocumentController extends Controller
             'style' => ['nullable', Rule::enum(DocumentStyle::class)],
             'font' => ['nullable', Rule::enum(DocumentFont::class)],
             'tone' => ['nullable', Rule::enum(DocumentTone::class)],
+            'personal_touch' => ['nullable', Rule::enum(PersonalTouch::class)],
             'language' => ['nullable', Rule::enum(DocumentLanguage::class)],
         ]);
 
@@ -64,6 +66,8 @@ class GeneratedDocumentController extends Controller
         $font = DocumentFont::tryFrom($validated['font'] ?? '') ?? $user->documentFont();
         $tone = DocumentTone::tryFrom($validated['tone'] ?? '') ?? DocumentTone::Professional;
 
+        $personalTouch = PersonalTouch::tryFrom($validated['personal_touch'] ?? '') ?? $user->personalTouch();
+
         $language = DocumentLanguage::tryFrom($validated['language'] ?? '') ?? $user->documentLanguage();
 
         // Remember the choice so the next document starts from the same look, tone and language.
@@ -72,6 +76,7 @@ class GeneratedDocumentController extends Controller
             'preferred_document_font' => $font,
             'preferred_document_tone' => $tone,
             'preferred_document_language' => $language,
+            'preferred_personal_touch' => $personalTouch,
         ])->save();
 
         $document = $request->user()->generatedDocuments()->create([
@@ -80,6 +85,7 @@ class GeneratedDocumentController extends Controller
             'style' => $style,
             'font' => $font,
             'tone' => $tone,
+            'personal_touch' => $personalTouch,
             'language' => $language,
             'status' => DocumentStatus::Generating,
         ]);
@@ -142,6 +148,7 @@ class GeneratedDocumentController extends Controller
                 'style_label' => $generatedDocument->style->label(),
                 'font_label' => $generatedDocument->font->label(),
                 'tone_label' => $generatedDocument->tone->label(),
+                'personal_touch_label' => $generatedDocument->personal_touch->label(),
                 'language_label' => $generatedDocument->language->label(),
                 'status' => $generatedDocument->status->value,
                 'is_processing' => $generatedDocument->status->isProcessing(),

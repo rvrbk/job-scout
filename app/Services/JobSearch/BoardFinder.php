@@ -38,7 +38,7 @@ class BoardFinder
      */
     public function suggest(User $user): array
     {
-        $snapshot = LedgerSnapshot::forUser($user);
+        $snapshot = LedgerSnapshot::forUser($user, includePersonal: false);
 
         if (! $snapshot->hasFacts()) {
             throw new RuntimeException(__('Your ledger has no confirmed facts yet.'));

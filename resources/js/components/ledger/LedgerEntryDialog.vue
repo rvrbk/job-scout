@@ -17,11 +17,13 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { LedgerEntry, Option } from '@/types';
+import type { LedgerEntry, LedgerEntryDefaults, Option } from '@/types';
 
 const props = defineProps<{
     types: Option[];
     entry?: LedgerEntry;
+    // Starting values for a new entry, such as a sabbatical for a gap.
+    defaults?: LedgerEntryDefaults;
 }>();
 
 const open = ref(false);
@@ -51,9 +53,9 @@ const formAction = () =>
                         entry ? 'Edit entry' : 'Add entry'
                     }}</DialogTitle>
                     <DialogDescription>
-                        A role, project, degree or certificate. Titles,
-                        employers and dates are copied into your CV exactly as
-                        written here.
+                        A role, project, degree, certificate, interest or career
+                        break. Titles, employers and dates are copied into your
+                        CV exactly as written here.
                     </DialogDescription>
                 </DialogHeader>
 
@@ -63,7 +65,9 @@ const formAction = () =>
                         id="type"
                         name="type"
                         class="h-9 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs dark:bg-input/30"
-                        :value="entry?.type ?? types[0]?.value"
+                        :value="
+                            entry?.type ?? defaults?.type ?? types[0]?.value
+                        "
                     >
                         <option
                             v-for="type in types"
@@ -82,8 +86,8 @@ const formAction = () =>
                         id="title"
                         name="title"
                         required
-                        :default-value="entry?.title"
-                        placeholder="Backend Developer"
+                        :default-value="entry?.title ?? defaults?.title ?? ''"
+                        placeholder="Backend Developer, Crochet, Year abroad"
                     />
                     <InputError :message="errors.title" />
                 </div>
@@ -116,7 +120,9 @@ const formAction = () =>
                             id="started_on"
                             name="started_on"
                             type="month"
-                            :default-value="entry?.started_on ?? ''"
+                            :default-value="
+                                entry?.started_on ?? defaults?.started_on ?? ''
+                            "
                         />
                         <InputError :message="errors.started_on" />
                     </div>
@@ -126,7 +132,9 @@ const formAction = () =>
                             id="ended_on"
                             name="ended_on"
                             type="month"
-                            :default-value="entry?.ended_on ?? ''"
+                            :default-value="
+                                entry?.ended_on ?? defaults?.ended_on ?? ''
+                            "
                         />
                         <InputError :message="errors.ended_on" />
                     </div>

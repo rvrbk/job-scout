@@ -6,6 +6,7 @@ use App\Enums\DocumentFont;
 use App\Enums\DocumentLanguage;
 use App\Enums\DocumentStyle;
 use App\Enums\DocumentTone;
+use App\Enums\PersonalTouch;
 use App\Services\Billing\Polar;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -36,6 +37,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property DocumentFont|null $preferred_document_font
  * @property DocumentTone|null $preferred_document_tone
  * @property DocumentLanguage|null $preferred_document_language
+ * @property PersonalTouch|null $preferred_personal_touch
  * @property string|null $polar_subscription_id
  * @property string|null $subscription_status
  * @property Carbon|null $subscription_ends_at
@@ -184,6 +186,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     }
 
     /**
+     * How personal a new document is: what the user last chose, else light.
+     */
+    public function personalTouch(): PersonalTouch
+    {
+        return $this->preferred_personal_touch ?? PersonalTouch::Light;
+    }
+
+    /**
      * The language a new document is written in: what the user last chose, else the language of the country in their location.
      */
     public function documentLanguage(): DocumentLanguage
@@ -205,6 +215,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'preferred_document_font' => DocumentFont::class,
             'preferred_document_tone' => DocumentTone::class,
             'preferred_document_language' => DocumentLanguage::class,
+            'preferred_personal_touch' => PersonalTouch::class,
             'two_factor_confirmed_at' => 'datetime',
             'subscription_ends_at' => 'datetime',
             'subscription_cancels' => 'boolean',

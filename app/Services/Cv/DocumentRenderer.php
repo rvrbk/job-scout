@@ -87,6 +87,7 @@ class DocumentRenderer
         return [
             ...$this->letterhead($document),
             'summary' => implode(' ', $text($claims->get(DocumentClaim::SECTION_SUMMARY, collect()))),
+            'about' => implode(' ', $text($claims->get(DocumentClaim::SECTION_ABOUT, collect()))),
             'experience' => $this->experienceGroups($claims)
                 ->map(fn (Collection $bullets) => [
                     ...$this->entryHeading($bullets->first()->entry),
@@ -188,6 +189,15 @@ class DocumentRenderer
             $lines[] = '## '.$document->language->term('summary');
             $lines[] = '';
             $lines[] = $summary->pluck('text')->implode(' ');
+            $lines[] = '';
+        }
+
+        $about = $claims->get(DocumentClaim::SECTION_ABOUT, collect());
+
+        if ($about->isNotEmpty()) {
+            $lines[] = '## '.$document->language->term('about');
+            $lines[] = '';
+            $lines[] = $about->pluck('text')->implode(' ');
             $lines[] = '';
         }
 

@@ -9,6 +9,7 @@ use App\Enums\DocumentStatus;
 use App\Enums\DocumentStyle;
 use App\Enums\DocumentTone;
 use App\Enums\DocumentType;
+use App\Enums\PersonalTouch;
 use Database\Factories\GeneratedDocumentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,13 +26,14 @@ use Illuminate\Support\Carbon;
  * @property DocumentStyle $style
  * @property DocumentFont $font
  * @property DocumentTone $tone
+ * @property PersonalTouch $personal_touch
  * @property DocumentLanguage $language
  * @property DocumentStatus $status
  * @property list<array{requirement: string, note: string}>|null $gaps
  * @property string|null $error
  * @property Carbon|null $approved_at
  */
-#[Fillable(['job_posting_id', 'type', 'style', 'font', 'tone', 'language', 'status', 'gaps', 'error', 'approved_at'])]
+#[Fillable(['job_posting_id', 'type', 'style', 'font', 'tone', 'personal_touch', 'language', 'status', 'gaps', 'error', 'approved_at'])]
 class GeneratedDocument extends Model
 {
     /** @use HasFactory<GeneratedDocumentFactory> */
@@ -104,6 +106,7 @@ class GeneratedDocument extends Model
             'style' => DocumentStyle::class,
             'font' => DocumentFont::class,
             'tone' => DocumentTone::class,
+            'personal_touch' => PersonalTouch::class,
             'language' => DocumentLanguage::class,
             'status' => DocumentStatus::class,
             'gaps' => 'array',

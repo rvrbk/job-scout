@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\DocumentTone;
 use App\Enums\DocumentType;
+use App\Enums\PersonalTouch;
 use App\Http\Requests\JobPostingRequest;
 use App\Jobs\RunJobSearch;
 use App\Models\GeneratedDocument;
@@ -202,6 +203,12 @@ class JobPostingController extends Controller
             'defaultStyle' => $request->user()->documentStyle()->value,
             'defaultFont' => $request->user()->documentFont()->value,
             'preferredTone' => $request->user()->preferred_document_tone?->value,
+            'personalTouches' => collect(PersonalTouch::cases())->map(fn (PersonalTouch $touch) => [
+                'value' => $touch->value,
+                'label' => $touch->label(),
+                'description' => $touch->description(),
+            ]),
+            'defaultPersonalTouch' => $request->user()->personalTouch()->value,
             'documentLanguages' => GeneratedDocumentController::languageOptions(),
             'defaultLanguage' => $request->user()->documentLanguage()->value,
             'documentTypes' => collect(DocumentType::cases())->map(fn (DocumentType $type) => [

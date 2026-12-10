@@ -7,6 +7,21 @@ export type StyleOption = Option & { description: string };
 
 export type ToneOption = StyleOption;
 
+export type PersonalTouchOption = StyleOption;
+
+export type LedgerType = Option & { personal: boolean };
+
+/** A stretch of the timeline no job, sabbatical or study explains. Months are YYYY-MM. */
+export type LedgerGap = { from: string; to: string; months: number };
+
+/** Values to start the entry form with. */
+export type LedgerEntryDefaults = {
+    type?: string;
+    title?: string;
+    started_on?: string;
+    ended_on?: string;
+};
+
 export type LedgerImport = {
     running: boolean;
     /** What is being processed while running: an uploaded CV or a typed note. */
@@ -108,7 +123,7 @@ export type DocumentSummary = {
 
 export type DocumentClaim = {
     id: number;
-    section: 'summary' | 'experience' | 'skills' | 'letter';
+    section: 'about' | 'summary' | 'experience' | 'skills' | 'letter';
     group: number;
     kind: 'claim' | 'framing' | 'skill';
     text: string;
@@ -127,6 +142,7 @@ export type GeneratedDocument = {
     style_label: string;
     font_label: string;
     tone_label: string;
+    personal_touch_label: string;
     language_label: string;
     status: DocumentStatus;
     is_processing: boolean;
